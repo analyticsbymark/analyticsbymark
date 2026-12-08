@@ -22,10 +22,13 @@ CONFIG = ROOT / "website" / "mkdocs.yml"
 results = []
 
 
-def run(cmd, env_extra=None, capture=True):
+def run(cmd, env_extra=None, capture=True, timeout=None):
     env = {k: v for k, v in os.environ.items() if k != "ABM_SAMPLES"}
     env.update(env_extra or {})
-    return subprocess.run(cmd, cwd=ROOT, env=env, text=True, capture_output=capture)
+    try:
+        return subprocess.run(cmd, cwd=ROOT, env=env, text=True, capture_output=capture, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(cmd, 124, "", f"timed out after {timeout}s")
 
 
 def report(name, ok, detail=""):
@@ -39,7 +42,7 @@ def tail(proc):
 
 def build(site, samples):
     env = {"ABM_SAMPLES": "1"} if samples else {}
-    proc = run(["uv", "run", "mkdocs", "build", "--strict", "-f", str(CONFIG), "-d", str(site)], env)
+    proc = run(["uv", "run", "mkdocs", "build", "--strict", "-f", str(CONFIG), "-d", str(site)], env, timeout=120)
     return proc
 
 
