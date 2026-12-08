@@ -1625,3 +1625,113 @@ body:has(.abm-post-header) .md-sidebar--secondary .md-nav__link--active {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Follow pill: floating "Stay connected:" pill, bottom right, every page.
+   Markup: overrides/partials/follow-pill.html (config: extra.follow_pill).
+   Dismiss: assets/javascripts/follow-pill.js sets html.abm-follow-off.
+   z-index 3: above content and .md-top, below header/search/dialog (4) and
+   drawer/consent (5). Uses the band palette, so it adapts to light and dark.
+   ========================================================================== */
+.abm-follow {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 18px;
+  border: 1px solid var(--abm-band-line);
+  border-radius: 999px;
+  background: var(--abm-band);
+  color: var(--abm-band-fg);
+  box-shadow: 0 6px 20px rgba(14, 21, 19, .28);
+  font-size: .7rem;
+  font-weight: 600;
+  line-height: 1;
+  animation: abm-follow-in .35s ease-out both;
+}
+.abm-follow-off .abm-follow { display: none; }
+.abm-follow__label { margin-right: 4px; white-space: nowrap; }
+.abm-follow__btn,
+.abm-follow__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, transform .15s;
+}
+/* Icon buttons are 44px capsules; the label (.abm-follow__text, aria-hidden:
+   the link's aria-label is what screen readers hear) is collapsed to 0 width
+   and expands on hover (fine pointers, > 600px) or keyboard focus (any size).
+   The pill is anchored by its right edge, so growth goes leftwards. */
+.abm-follow__btn {
+  padding: 0 11px;
+  border-radius: 22px;
+  background: var(--abm-mint);
+  color: var(--abm-band);
+  font-weight: 700;
+  transition: background-color .2s, color .2s, padding .2s ease, transform .15s;
+}
+.abm-follow__btn svg { flex: none; }
+.abm-follow__text {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width .2s ease, margin .2s ease, opacity .2s ease;
+}
+.abm-follow__btn:focus-visible { padding-right: 16px; background: var(--abm-band-fg); color: var(--abm-band); }
+.abm-follow__btn:focus-visible .abm-follow__text { max-width: 10em; margin-left: 8px; opacity: 1; }
+@media (hover: hover) and (min-width: 601px) {
+  .abm-follow__btn:hover { padding-right: 16px; background: var(--abm-band-fg); color: var(--abm-band); }
+  .abm-follow__btn:hover .abm-follow__text { max-width: 10em; margin-left: 8px; opacity: 1; }
+}
+.abm-follow__btn:active,
+.abm-follow__close:active { transform: scale(.94); }
+.abm-follow__close { background: transparent; color: var(--abm-band-muted); }
+.abm-follow__close:hover { background: var(--abm-band-line); color: var(--abm-band-fg); }
+.abm-follow svg { width: 22px; height: 22px; fill: currentColor; }
+.abm-follow__close svg { width: 18px; height: 18px; }
+.abm-follow__btn:focus-visible,
+.abm-follow__close:focus-visible {
+  outline: 2px solid var(--abm-mint);
+  outline-offset: 2px;
+}
+
+/* Keep the last footer row (prev/next, copyright, social) scrollable clear of the pill. */
+html:not(.abm-follow-off) body:has(> .abm-follow) .md-footer-meta {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+@keyframes abm-follow-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media screen and (max-width: 600px) {
+  .abm-follow {
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    gap: 2px;
+    padding: 3px;
+  }
+  .abm-follow__label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abm-follow { animation: none; }
+  .abm-follow__btn,
+  .abm-follow__close,
+  .abm-follow__text { transition: none; }
+}
+
+@media print {
+  .abm-follow { display: none !important; }
+}

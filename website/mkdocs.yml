@@ -146,6 +146,16 @@ extra:
     action: "https://REPLACE-ME.usX.list-manage.com/subscribe/post?u=REPLACE_U&id=REPLACE_ID"
     honeypot: "b_REPLACE_U_REPLACE_ID"
     placeholder: true   # set to false once the real Mailchimp URL is in
+  # ---- Floating "Stay connected" pill (bottom right, every page) ---------
+  # Paste your two Bitly tracking links here. A button shows only when its
+  # URL is set; the whole pill is hidden while both are empty.
+  # Rendered by overrides/partials/follow-pill.html.
+  follow_pill:
+    label: "Stay connected:"
+    newsletter_label: "Join Newsletter"   # shown when the button is hovered/focused
+    linkedin_label: "Follow LinkedIn"
+    newsletter_url: "https://www.google.com/search?q=analytics+by+mark+newsletter"   # e.g. your Bitly link to the newsletter page
+    linkedin_url: "https://www.google.com/search?q=mark+cooper+linkedin"     # e.g. your Bitly link to your LinkedIn profile
   social:
     - icon: fontawesome/brands/linkedin
       name: Mark on Linkedin
@@ -172,3 +182,4 @@ extra_css:
 extra_javascript:
   - assets/javascripts/copy-agentic.js
   - assets/javascripts/newsletter-cta.js
+  - assets/javascripts/follow-pill.js

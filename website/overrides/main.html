@@ -38,3 +38,9 @@
   {% include "partials/abm-footer-stats.html" %}
   {{ super() }}
 {% endblock %}
+
+{#- Floating follow pill: outside the instant-navigation container so it persists. -#}
+{% block scripts %}
+  {% include "partials/follow-pill.html" %}
+  {{ super() }}
+{% endblock %}
