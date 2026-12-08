@@ -233,3 +233,6 @@ claude_md_changes.md
 **/possible_briefs.md
 **/blog_outline.md
 **/linkedin_ideas.md
+
+# Local-only sample blog posts (see hooks/samples.py)
+website/samples/
