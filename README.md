@@ -18,6 +18,15 @@ uv run pytest                             # run every tutorial's tests (45 at ti
 uv run mkdocs serve -f website/mkdocs.yml # preview the site at http://127.0.0.1:8000
 ```
 
+### Preview with sample blog posts (local only)
+
+Fictional demo posts live in the gitignored `website/samples/` and never get committed. See `website/samples/README.md`.
+
+```bash
+uv run python scripts/preview_samples.py serve   # live preview with samples
+uv run python scripts/preview_samples.py check   # builds, tests and guards, before a PR
+```
+
 ## Write a new blog post
 
 Add **one markdown file** in `website/docs/blog/posts/`:
