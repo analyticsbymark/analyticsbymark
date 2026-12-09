@@ -16,14 +16,9 @@ Cookies are small text files stored on your device when you visit a website. The
 **Data retained:** 26 months  
 **Opt out:** You can decline this cookie in the consent banner, or install the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 
-### Mailchimp
+## Newsletter sign-up
 
-**Purpose:** If you subscribe to The Agentic Layer newsletter, Mailchimp sets cookies to manage your subscription and track email engagement (e.g. whether you opened an email or clicked a link).
-
-**Provider:** The Rocket Science Group LLC (Mailchimp)  
-**Data retained:** Per Mailchimp's retention policy  
-**Opt out:** You can decline this cookie in the consent banner. Note that declining may affect newsletter signup functionality.  
-**Mailchimp privacy policy:** [mailchimp.com/legal/privacy](https://mailchimp.com/legal/privacy/)
+When you submit a form for The Agentic Layer, it opens Buttondown in a new tab. We send Buttondown your email address and a tag identifying which part of the site you signed up from. Buttondown processes that information to manage your subscription. See [Buttondown's privacy policy](https://buttondown.com/legal/privacy) for details.
 
 ## Managing your preferences
 

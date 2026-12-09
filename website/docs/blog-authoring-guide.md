@@ -36,6 +36,7 @@ prerequisites:                               # Zero to three; use [] when none
 image: assets/images/blog/a-specific-title.webp # Hero path relative to docs/
 dummy: true                                  # Samples only; production rejects true
 authors: [sample-author]                      # Must exist in blog/.authors.yml
+villain: join-juggler                         # Optional; one slug from docs/brand/image_style.yml
 series: Insurance data pipelines              # Optional shared series name
 series_part: 1                               # Optional integer sequence
 series_total: 4                              # Optional total number of parts
@@ -57,6 +58,17 @@ Post body with descriptive links to related posts and relevant tutorials.
 ```
 
 Allowed categories: Data Engineering, Analytics, APIs, Actuarial, AI Agents.
+
+## Hero image and villain
+
+`villain` is optional and names the one recurring villain a post is about: `ref-reaper`, `the-untouchable`, `captain-manual`, `null-and-void`, `join-juggler` or `disruptive-drifter`. The hero image prompt comes from `docs/brand/image_style.yml`, which keeps what a villain is separate from how it is drawn (`active_style`). Without a villain, the prompt uses a generic brand motif.
+
+```bash
+uv run python scripts/hero_prompt.py website/docs/blog/posts/<post>.md            # print the prompt
+uv run python scripts/hero_prompt.py <post>.md --install chosen.png              # save 1200x630 WebP
+```
+
+Real posts may only use a villain, and an active style, marked `approved` in the style file. `scripts/check_no_dummy_posts.py` blocks production otherwise. Sample posts are exempt.
 
 ## Before publishing
 

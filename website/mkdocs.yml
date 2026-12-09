@@ -137,25 +137,16 @@ not_in_nav: |
   blog-authoring-guide.md
 
 extra:
-  # ---- Newsletter (Mailchimp) -------------------------------------------
-  # Change the form here ONCE; it is rendered on every page by
-  # overrides/partials/newsletter.html.
-  # Mailchimp: Audience > Signup forms > Embedded forms > copy the <form action="...">
-  # and the hidden "b_..." field name.
+  # Public Buttondown username used by both signup forms. No API key is needed to build.
   newsletter:
-    action: "https://REPLACE-ME.usX.list-manage.com/subscribe/post?u=REPLACE_U&id=REPLACE_ID"
-    honeypot: "b_REPLACE_U_REPLACE_ID"
-    placeholder: true   # set to false once the real Mailchimp URL is in
-  # ---- Floating "Stay connected" pill (bottom right, every page) ---------
-  # Paste your two Bitly tracking links here. A button shows only when its
-  # URL is set; the whole pill is hidden while both are empty.
-  # Rendered by overrides/partials/follow-pill.html.
+    username: analyticsbymark
+  # Floating "Stay connected" pill. The signup form uses the username above;
+  # the LinkedIn button appears only when its URL is set.
   follow_pill:
     label: "Stay connected:"
-    newsletter_label: "Join Newsletter"   # shown when the button is hovered/focused
+    newsletter_label: "Join Newsletter"
     linkedin_label: "Follow LinkedIn"
-    newsletter_url: "https://www.google.com/search?q=analytics+by+mark+newsletter"   # e.g. your Bitly link to the newsletter page
-    linkedin_url: "https://www.google.com/search?q=mark+cooper+linkedin"     # e.g. your Bitly link to your LinkedIn profile
+    linkedin_url: "https://analyticsbymark.link/linkedin-pill"
   social:
     - icon: fontawesome/brands/linkedin
       name: Mark on Linkedin
@@ -167,14 +158,10 @@ extra:
     title: Cookie consent
     description: >-
       We use cookies to recognise your repeated visits and preferences, and to
-      measure which content is useful. We also use Mailchimp to manage newsletter
-      subscriptions. With your consent, you're helping us make this site better.
-      <a href="/cookie-policy/">Cookie Policy</a>
+      measure which content is useful. With your consent, you're helping us
+      make this site better. <a href="/cookie-policy/">Cookie Policy</a>
     cookies:
       analytics: Google Analytics
-      mailchimp:
-        name: Mailchimp
-        checked: false
 
 extra_css:
   - assets/extra.css

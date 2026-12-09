@@ -1,0 +1,112 @@
+# Hero-image style for blog posts (read by scripts/hero_prompt.py).
+#
+# WHAT is drawn (villains.<slug>.subject) is kept separate from HOW it is drawn
+# (styles.<name>.prompt). To switch art direction, change ONE line: `active_style:`.
+# To try a style for one image without switching: hero_prompt.py POST --style mascot
+#
+# Statuses: `placeholder` (draft wording, not signed off) -> `approved`.
+# The production guard (scripts/check_no_dummy_posts.py) fails if a REAL post uses a
+# `villain:` while that villain, or the active style, is not `approved`.
+# Sample posts (`dummy: true`) are exempt, so placeholders are fine for testing.
+#
+# Palette hex values are copied from website/docs/assets/extra.css (light scheme);
+# tests/test_hero_prompt.py checks they still match. Update both together.
+
+status: placeholder
+active_style: abstract
+
+brand:
+  size: {width: 1200, height: 630, format: webp}
+  palette:
+    - {var: --md-primary-fg-color, hex: "#384D48", role: primary deep green}
+    - {var: --md-primary-fg-color--dark, hex: "#2A3A36", role: dark background band}
+    - {var: --md-primary-fg-color--light, hex: "#5C8076", role: muted mid green}
+    - {var: --abm-progress, hex: "#2E6650", role: accent green}
+    - {var: --abm-mint, hex: "#8FD1B5", role: highlight mint}
+    - {var: --abm-hero-sub, hex: "#C9D8D2", role: soft grey-green}
+    - {var: --abm-surface, hex: "#EAF0EE", role: pale surface}
+    - {var: --md-primary-bg-color, hex: "#FFFFFF", role: white}
+  motif: >-
+    Set on a calm dark-green ledger grid with fine mint hatching and soft geometric
+    data blocks, echoing the analyticsbymark.blog hero band.
+  composition: >-
+    Wide 1200x630 landscape (1.91:1). Keep the main subject inside the central
+    two-thirds with generous margins so social-card crops stay clean.
+  default_subject: >-
+    Orderly rows of data blocks clicking neatly into a clean, well-structured table,
+    suggesting tidy, trustworthy insurance data ready for analysis.
+  negative_prompt: >-
+    text, letters, numbers, words, captions, logos, watermarks, signatures,
+    real people, celebrities, photographs of people, insurance company brands or
+    trademarks, cluttered backgrounds, photorealism
+
+styles:
+  abstract:
+    status: placeholder
+    label: Abstract (iconographic, data-shapes, flat)
+    prompt: >-
+      Flat vector illustration in an iconographic, abstract style. Represent every
+      character and object with simple geometric data shapes (blocks, grid cells,
+      nodes and connecting lines) rather than human figures or faces. Clean edges,
+      generous negative space, minimal two-tone shading, no photorealism.
+  mascot:
+    status: placeholder
+    label: Mascot (friendly recurring cartoon character)
+    prompt: >-
+      Friendly cartoon illustration with a recurring cast. Draw the villain as an
+      expressive, approachable cartoon character (rounded shapes, simple face,
+      consistent line weight) that could reappear across a series of posts.
+      Playful and mischievous, never menacing or grotesque. Flat colour with light
+      cel shading.
+
+# One villain per post, set with `villain: <slug>` in front matter.
+# Source: claude.md, SB7 BrandScript, "The Villains". Subjects are style-neutral.
+villains:
+  ref-reaper:
+    name: "#REF!Reaper"
+    problem: Performance. Overloaded Excel workbooks, slow recalculation, fragile references.
+    subject: >-
+      A looming reaper-like presence built from a towering, overloaded spreadsheet,
+      its scythe a snapped chain of cell references, surrounded by cracked grid cells
+      and a stalled loading ring as the workbook buckles under its own weight.
+    status: placeholder
+  the-untouchable:
+    name: The Untouchable
+    problem: Data ownership and transparency. Legacy tables nobody owns or dares to change.
+    subject: >-
+      A huge, ancient legacy table sealed in a glass case behind caution tape, with
+      dozens of fragile wires running from it to downstream reports, and no owner in
+      sight to explain how it was built.
+    status: placeholder
+  captain-manual:
+    name: Captain Manual
+    problem: Scalability and automation. Manual copy-paste and repetitive human steps.
+    subject: >-
+      A tireless, well-meaning captain endlessly carrying identical copied blocks from
+      one grid to another in a loop, swapping calendar pages by hand: never wrong,
+      but clearly not scalable.
+    status: placeholder
+  null-and-void:
+    name: Null & Void
+    problem: Data quality and consistency. Missing values and wrong data types.
+    subject: >-
+      A mischievous duo: Null, a faint half-transparent companion leaving empty gaps
+      in a row of data blocks, and Void, a shape-shifter swapping solid number blocks
+      for mismatched hollow ones so the pieces no longer fit together.
+    status: placeholder
+  join-juggler:
+    name: The Join Juggler
+    problem: Data modelling and accessibility. Too many joins to get an almost-right dataset.
+    subject: >-
+      A harried juggler keeping several separate table blocks in the air, coloured key
+      threads trailing between them that almost, but not quite, connect, above a
+      nearly complete dataset that is still missing one piece.
+    status: placeholder
+  disruptive-drifter:
+    name: Disruptive Drifter
+    problem: Data reliability and stability. Late, unpredictable feeds and shifting formats.
+    subject: >-
+      A restless drifter delivering data parcels late and out of order along a
+      meandering path, some parcels changing shape in transit while columns slide,
+      appear and vanish from a waiting stack.
+    status: placeholder

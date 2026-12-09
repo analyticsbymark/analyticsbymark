@@ -6,7 +6,7 @@ Practical notes and tutorials on building insurance data models, with and for AI
 |---------|-----|--------------|
 | Blog | `/blog/` | Articles on data engineering, analytics and AI agents in insurance |
 | Learn | `/learn/` | Hands-on tutorials with runnable Python code (SpaceX launch data as the practice dataset) |
-| Newsletter | `/newsletter/` | The Agentic Layer, a weekly email (Mailchimp) |
+| Newsletter | `/newsletter/` | The Agentic Layer, a weekly email via Buttondown |
 
 ## Quick start
 
@@ -78,19 +78,15 @@ tests/                  # shared pytest fixtures
 docs/adal/              # planning and review notes
 ```
 
-## Mailchimp newsletter form
+## Buttondown setup
 
-The form is defined once in `website/overrides/partials/newsletter.html` and configured in `website/mkdocs.yml`:
+The newsletter section and the signup card in the floating Stay connected pill both use `extra.newsletter.username` from `website/mkdocs.yml`. They open Buttondown in a new tab and send a signup-source tag: `home`, `blog`, `learn`, `newsletter`, `site`, or `pill`. The forms do not need an API key.
 
-```yaml
-extra:
-  newsletter:
-    action: "https://<your-dc>.list-manage.com/subscribe/post?u=...&id=..."
-    honeypot: "b_<u>_<id>"
-    placeholder: false
-```
+In Buttondown, go to Settings > Programming > API and paste your key as `BUTTONDOWN_API_KEY` in the repo-root `.env`. Run `uv run pytest -m buttondown` for the read-only checks, or add `-s` to show the newsletter username and sending-domain status. The checks skip if the key is blank.
 
-While `placeholder: true`, CI will build `develop` (UAT) but refuses to deploy `master` (production).
+## Bitly setup
+
+In Bitly, go to Settings > Developer settings > API > Generate access token. Paste the token as `BITLY_API_TOKEN` in the repo-root `.env`, then run `uv run pytest -m bitly -rs` for the read-only checks. They skip if the token is blank.
 
 ## Deployment
 
