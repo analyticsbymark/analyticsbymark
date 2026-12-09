@@ -6,6 +6,7 @@ from urllib.parse import quote, urlsplit
 
 import pytest
 import requests
+import yaml
 from dotenv import dotenv_values
 
 API_BASE = "https://api-ssl.bitly.com/v4"
@@ -134,6 +135,20 @@ def test_bitly_has_group(bitly_group_guids):
 def test_bitly_group_links_are_readable(bitly_auth, bitly_group_guids):
     guid = quote(bitly_group_guids[0], safe="")
     _get(bitly_auth, f"/groups/{guid}/bitlinks", params={"size": 5}, read_json=False)
+
+
+@pytest.mark.bitly
+def test_bitly_created_registry_links_are_readable(repo_root, bitly_auth):
+    registry = yaml.safe_load((repo_root / "docs/brand/links.yml").read_text(encoding="utf-8"))
+    for key, entry in registry["links"].items():
+        if entry.get("status") != "created":
+            continue
+        domain = registry["domain"]
+        back_half = entry["back_half"]
+        bitlink_id = quote(f"{domain}/{back_half}", safe="/")
+        payload = _get(bitly_auth, f"/bitlinks/{bitlink_id}")
+        if payload.get("long_url") != entry["url"]:
+            pytest.fail(f"Bitly destination mismatch for registry entry {key!r}.", pytrace=False)
 
 
 @pytest.mark.bitly

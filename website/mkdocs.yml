@@ -88,6 +88,7 @@ hooks:
   - ../hooks/samples.py
   - ../hooks/socialmedia.py
   - ../hooks/blog_agents.py
+  - ../hooks/links.py
 
 markdown_extensions:
   - admonition # highlighting sections of the page
@@ -146,11 +147,11 @@ extra:
     label: "Stay connected:"
     newsletter_label: "Join Newsletter"
     linkedin_label: "Follow LinkedIn"
-    linkedin_url: "https://analyticsbymark.link/linkedin-pill"
+    linkedin_url: "link:linkedin-pill"
   social:
     - icon: fontawesome/brands/linkedin
       name: Mark on Linkedin
-      link: https://www.linkedin.com/in/mark-cooper-b8878686
+      link: link:linkedin-footer
   analytics:
     provider: google
     property: G-QGKGYMC3V5

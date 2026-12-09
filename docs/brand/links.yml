@@ -1,0 +1,36 @@
+# Workflow: add post links as pending, run sync to preview, then sync --apply to create them.
+# Naming: <destination>-<placement> for site links; <post-slug>-<channel> for distribution.
+# Add UTM parameters to long URLs of distribution links.
+domain: analyticsbymark.link
+links:
+  linkedin-pill:
+    url: https://www.linkedin.com/in/markcooper91/
+    back_half: linkedin-pill
+    short_url: https://analyticsbymark.link/linkedin-pill
+    status: created
+    title: "LinkedIn - Website pill"
+    tags: [LinkedIn]
+    title: "LinkedIn - Website pill"
+    tags: [LinkedIn]
+  linkedin-footer:
+    url: https://www.linkedin.com/in/markcooper91/
+    back_half: linkedin-footer
+    short_url: https://analyticsbymark.link/linkedin-footer
+    status: created
+    title: "LinkedIn - Website footer"
+    tags: [LinkedIn]
+    title: "LinkedIn - Website footer"
+    tags: [LinkedIn]
+channels:
+  li:
+    source: linkedin
+    medium: social
+  nl:
+    source: buttondown
+    medium: email
+  x:
+    source: x
+    medium: social
+  buffer:
+    source: buffer
+    medium: social
