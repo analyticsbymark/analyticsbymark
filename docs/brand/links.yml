@@ -10,15 +10,11 @@ links:
     status: created
     title: "LinkedIn - Website pill"
     tags: [LinkedIn]
-    title: "LinkedIn - Website pill"
-    tags: [LinkedIn]
   linkedin-footer:
     url: https://www.linkedin.com/in/markcooper91/
     back_half: linkedin-footer
     short_url: https://analyticsbymark.link/linkedin-footer
     status: created
-    title: "LinkedIn - Website footer"
-    tags: [LinkedIn]
     title: "LinkedIn - Website footer"
     tags: [LinkedIn]
 channels:
