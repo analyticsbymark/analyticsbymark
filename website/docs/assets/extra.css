@@ -1088,11 +1088,6 @@ body .md-code__button--active {
   background-color: var(--abm-surface);
 }
 
-.newsletter-honeypot {
-  position: absolute;
-  left: -5000px;
-}
-
 /* ---- Footer ------------------------------------------------------------ */
 .md-footer {
   border-top: 1px solid var(--abm-band-line);
@@ -1654,6 +1649,68 @@ body:has(.abm-post-header) .md-sidebar--secondary .md-nav__link--active {
 }
 .abm-follow-off .abm-follow { display: none; }
 .abm-follow__label { margin-right: 4px; white-space: nowrap; }
+.abm-follow__newsletter { display: flex; }
+.abm-follow__popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 6px);
+  width: min(328px, 90vw);
+  padding-bottom: 14px; /* Hover bridge from the trigger to the card. */
+}
+.abm-follow__popover[hidden] { display: none; }
+.abm-follow__card {
+  padding: 18px;
+  border: 1px solid var(--abm-band-line);
+  border-radius: 16px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: 0 8px 28px rgba(14, 21, 19, .24);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.abm-follow__card h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.abm-follow__card p { margin: 6px 0 14px; }
+.abm-follow__card form { display: grid; gap: 8px; }
+.abm-follow__card .md-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.abm-follow__card input[type="email"],
+.abm-follow__card .md-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-family: inherit;
+}
+.abm-follow__card input[type="email"] {
+  border: 1px solid var(--abm-control);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 16px;
+}
+.abm-follow__card .md-button {
+  border: 1px solid transparent;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-weight: 700;
+  cursor: pointer;
+}
+.abm-follow__card .md-button:hover { filter: brightness(1.12); }
+.abm-follow__card input[type="email"]:focus,
+.abm-follow__card .md-button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--abm-mint);
+}
 .abm-follow__btn,
 .abm-follow__close {
   display: inline-flex;
@@ -1679,7 +1736,13 @@ body:has(.abm-post-header) .md-sidebar--secondary .md-nav__link--active {
   font-weight: 700;
   transition: background-color .2s, color .2s, padding .2s ease, transform .15s;
 }
-.abm-follow__btn svg { flex: none; }
+.abm-follow__btn svg, .abm-follow__envelope { flex: none; }
+.abm-follow__envelope {
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6m-2 0-8 5-8-5h16m0 12H4V8l8 5 8-5v10Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .abm-follow__text {
   max-width: 0;
   overflow: hidden;
@@ -1723,6 +1786,12 @@ html:not(.abm-follow-off) body:has(> .abm-follow) .md-footer-meta {
     padding: 3px;
   }
   .abm-follow__label { display: none; }
+  .abm-follow__popover {
+    width: min(320px, 92vw);
+    padding-bottom: 16px; /* Keep the hover bridge across the 10px visual gap. */
+  }
+  .abm-follow__card { padding: 12px 14px; }
+  .abm-follow__card p { margin: 4px 0 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

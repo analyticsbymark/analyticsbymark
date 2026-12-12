@@ -46,3 +46,7 @@ addopts = "--import-mode=importlib"
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
+markers = [
+    "buttondown: read-only live checks against the Buttondown API",
+    "bitly: read-only live checks against the Bitly API",
+]

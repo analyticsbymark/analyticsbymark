@@ -52,14 +52,6 @@ jobs:
             echo "branch=" >> $GITHUB_OUTPUT
           fi
 
-      - name: Block production deploy while the newsletter form is a placeholder
-        if: github.ref_name == 'master' && github.event_name != 'pull_request'
-        run: |
-          if grep -q "placeholder: true" website/mkdocs.yml; then
-            echo "::error::extra.newsletter.placeholder is still true in website/mkdocs.yml. Add the real Mailchimp form URL first."
-            exit 1
-          fi
-
       - name: Publish built site
         if: steps.deploy.outputs.branch != '' && github.event_name != 'pull_request'
         env:

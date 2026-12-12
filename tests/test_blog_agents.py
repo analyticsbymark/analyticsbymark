@@ -223,3 +223,51 @@ def test_guard_is_production_only():
 def test_guard_rejects_samples_env(tmp_path, monkeypatch):
     monkeypatch.setenv("ABM_SAMPLES", "1")
     assert guard.main([str(tmp_path)]) == 1
+
+
+def _style_file(tmp_path, villain_status="approved", style_status="approved", active="abstract"):
+    path = tmp_path / "image_style.yml"
+    path.write_text(yaml.safe_dump({
+        "active_style": active,
+        "styles": {"abstract": {"status": style_status}},
+        "villains": {"join-juggler": {"status": villain_status}},
+    }))
+    return path
+
+
+def _post(directory, name, **meta):
+    directory.mkdir(exist_ok=True)
+    (directory / name).write_text("---\n" + yaml.safe_dump(meta) + "---\n# Post\n")
+
+
+def test_real_posts_use_approved_villains():
+    assert guard.villain_problems(DOCS / "blog/posts", guard.STYLE_FILE) == []
+
+
+@pytest.mark.parametrize(
+    ("meta", "style", "expected"),
+    [
+        ({"villain": "join-juggler"}, {}, []),
+        ({}, {"villain_status": "placeholder", "style_status": "placeholder"}, []),
+        ({"villain": "join-juggler", "dummy": True}, {"villain_status": "placeholder"}, []),
+        ({"villain": "join-juggler"}, {"villain_status": "placeholder"}, ["villain 'join-juggler' is 'placeholder'"]),
+        ({"villain": "goblin"}, {}, ["unknown villain 'goblin' (valid: join-juggler)"]),
+        ({"villain": "join-juggler"}, {"style_status": "placeholder"}, ["active_style 'abstract' is 'placeholder'"]),
+        ({"villain": "join-juggler"}, {"active": "mascot"}, ["active_style 'mascot' is not defined"]),
+    ],
+    ids=["approved", "no-villain", "dummy-exempt", "placeholder-villain",
+         "unknown-villain", "placeholder-style", "undefined-style"],
+)
+def test_guard_villain_rules(tmp_path, monkeypatch, meta, style, expected):
+    monkeypatch.delenv("ABM_SAMPLES", raising=False)
+    posts = tmp_path / "posts"
+    _post(posts, "post.md", **{"dummy": False, **meta})
+    style_file = _style_file(tmp_path, **style)
+    problems = guard.villain_problems(posts, style_file)
+    assert len(problems) == len(expected)
+    for problem, fragment in zip(problems, expected):
+        assert fragment in problem
+    # Dummy posts are still blocked by the dummy check itself, so only score real posts.
+    if not meta.get("dummy"):
+        code = guard.main([str(posts), "--style-file", str(style_file)])
+        assert code == (1 if expected else 0)

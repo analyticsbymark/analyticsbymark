@@ -236,3 +236,5 @@ claude_md_changes.md
 
 # Local-only sample blog posts (see hooks/samples.py)
 website/samples/
+# Local-only Obsidian drafts (see scripts/obsidian_import.py)
+website/drafts/
