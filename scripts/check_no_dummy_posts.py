@@ -1,4 +1,5 @@
-"""Reject sample blog posts, and unready hero-image villains, before a production build."""
+"""Reject sample blog posts, local drafts, unfilled placeholders and unready hero-image
+villains before a production build."""
 
 import argparse
 import os
@@ -7,6 +8,7 @@ from pathlib import Path
 import yaml
 
 STYLE_FILE = Path(__file__).resolve().parent.parent / "docs" / "brand" / "image_style.yml"
+PLACEHOLDER = "TODO(publish)"
 
 
 def _posts(posts_dir):
@@ -19,6 +21,12 @@ def _posts(posts_dir):
 
 def dummy_posts(posts_dir):
     return [path for path, meta in _posts(posts_dir) if meta.get("dummy") is True]
+
+
+def placeholder_posts(posts_dir):
+    """Posts still carrying an Obsidian-import placeholder (scripts/obsidian_import.py)."""
+    return [path for path in sorted(Path(posts_dir).rglob("*.md"))
+            if PLACEHOLDER in path.read_text(encoding="utf-8-sig")]
 
 
 def villain_problems(posts_dir, style_file=STYLE_FILE):
@@ -65,10 +73,19 @@ def main(argv=None):
     if os.environ.get("ABM_SAMPLES"):
         print("Production blocked: ABM_SAMPLES is set, so this build would include sample posts.")
         return 1
+    if os.environ.get("ABM_DRAFTS"):
+        print("Production blocked: ABM_DRAFTS is set, so this build would include local drafts.")
+        return 1
     found = dummy_posts(args.posts_dir)
     if found:
         print("Production blocked: remove sample posts before publishing:")
         for path in found:
+            print(f"  {path}")
+        return 1
+    unfinished = placeholder_posts(args.posts_dir)
+    if unfinished:
+        print(f"Production blocked: fill in {PLACEHOLDER} placeholders before publishing:")
+        for path in unfinished:
             print(f"  {path}")
         return 1
     problems = villain_problems(args.posts_dir, args.style_file)

@@ -29,7 +29,9 @@ uv run python scripts/preview_samples.py check   # builds, tests and guards, bef
 
 ## Write a new blog post
 
-Add **one markdown file** in `website/docs/blog/posts/`:
+Writing in Obsidian? Use `scripts/obsidian_import.py` (import, preview, promote). See "From Obsidian to a published post" in `website/docs/blog-authoring-guide.md`.
+
+Otherwise, add **one markdown file** in `website/docs/blog/posts/`:
 
 ```markdown
 ---

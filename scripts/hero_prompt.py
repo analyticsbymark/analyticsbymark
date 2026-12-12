@@ -14,6 +14,7 @@ path.
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STYLE_FILE = ROOT / "docs" / "brand" / "image_style.yml"
 SAMPLE_IMAGES = Path("website/samples/assets/images/blog")
 DOCS = Path("website/docs")
+DRAFTS = Path("website/drafts")
 
 
 class HeroPromptError(ValueError):
@@ -46,11 +48,15 @@ def load_style(style_file=STYLE_FILE):
 
 
 def output_path(meta, post_path, root=ROOT):
-    """Samples go to website/samples/assets; real posts use their `image` field."""
+    """Samples go to website/samples/assets, Obsidian drafts to website/drafts/assets;
+    real posts use their `image` field under website/docs."""
     slug = meta.get("slug") or Path(post_path).stem.removeprefix("dummy-")
     if meta.get("dummy") is True:
         return Path(root) / SAMPLE_IMAGES / f"{slug}.webp"
     image = meta.get("image") or f"assets/images/blog/{slug}.webp"
+    for drafts in {Path(root) / DRAFTS, Path(os.environ.get("ABM_DRAFTS_DIR") or Path(root) / DRAFTS)}:
+        if Path(post_path).resolve().is_relative_to(drafts.resolve()):
+            return drafts / image
     return Path(root) / DOCS / image
 
 
