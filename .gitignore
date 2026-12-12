@@ -238,3 +238,6 @@ claude_md_changes.md
 website/samples/
 # Local-only Obsidian drafts (see scripts/obsidian_import.py)
 website/drafts/
+
+# Local newsletter excerpts, previews and draft sync state
+/.newsletter/
