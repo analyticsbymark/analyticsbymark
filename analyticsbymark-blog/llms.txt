@@ -1,0 +1,38 @@
+# Analytics By Mark
+
+> Practical notes and tutorials on building insurance data models, with and for AI agents. A weekly newsletter by a qualified actuary.
+
+This index omits no public pages rendered by this build. Sample posts are included
+and labelled below; their JSON entries carry dummy: true.
+
+## Key sections
+
+- [Blog](https://www.analyticsbymark.blog/blog/)
+- [Learn](https://www.analyticsbymark.blog/learn/)
+- [About](https://www.analyticsbymark.blog/about/)
+- [Newsletter](https://www.analyticsbymark.blog/newsletter/)
+- [Machine-readable blog index](https://www.analyticsbymark.blog/blog/index.json)
+
+## Posts (newest first)
+
+
+## All other public pages
+
+- [Home](https://www.analyticsbymark.blog/)
+- [About](https://www.analyticsbymark.blog/about/)
+- [Blog authoring guide](https://www.analyticsbymark.blog/blog-authoring-guide/)
+- [Blog](https://www.analyticsbymark.blog/blog/)
+- [Tag index for the blog](https://www.analyticsbymark.blog/blog/tags/)
+- [Cookie Policy](https://www.analyticsbymark.blog/cookie-policy/)
+- [Learn](https://www.analyticsbymark.blog/learn/)
+- [AGENT_INDEX.md --- Master Tutorial Index (Tier 1)](https://www.analyticsbymark.blog/learn/agent_index/)
+- [Data](https://www.analyticsbymark.blog/learn/data/)
+- [SpaceX](https://www.analyticsbymark.blog/learn/data/spacex/)
+- [Creating Policies - SELECT](https://www.analyticsbymark.blog/learn/spacex/creating_policies/)
+- [Launch Cadence - Bar](https://www.analyticsbymark.blog/learn/spacex/launch_cadence/)
+- [Sandbox](https://www.analyticsbymark.blog/learn/spacex/sandbox/)
+- [Virtual Environments](https://www.analyticsbymark.blog/learn/virtual_environments/)
+- [Newsletter](https://www.analyticsbymark.blog/newsletter/)
+- [What changed in the re-brand](https://www.analyticsbymark.blog/showcase/)
+- [Start here](https://www.analyticsbymark.blog/start-here/)
+- [Tag index](https://www.analyticsbymark.blog/tags/)
