@@ -60,7 +60,7 @@ styles:
       cel shading.
 
 # One villain per post, set with `villain: <slug>` in front matter.
-# Source: claude.md, SB7 BrandScript, "The Villains". Subjects are style-neutral.
+# Source: CLAUDE.md, SB7 BrandScript, "The Villains". Subjects are style-neutral.
 villains:
   ref-reaper:
     name: "#REF!Reaper"

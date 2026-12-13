@@ -135,7 +135,6 @@ not_in_nav: |
   learn/agent_index.md
   showcase.md
   start-here.md
-  blog-authoring-guide.md
 
 extra:
   # Public Buttondown username used by both signup forms. No API key is needed to build.

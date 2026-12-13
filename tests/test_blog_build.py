@@ -149,7 +149,7 @@ def test_real_post_build(tmp_path, monkeypatch):
         shutil.copyfile(ROOT / "website/docs/assets" / name, docs / "assets" / name)
     (docs / "index.md").write_text("# Home\n")
     (docs / "blog/index.md").write_text("# Blog\n")
-    for page in ("start-here", "showcase", "blog-authoring-guide"):
+    for page in ("start-here", "showcase"):
         (docs / f"{page}.md").write_text(f"# {page}\n")
     title = 'Insurance data validation "quoted" policies & claims workflows for repeatable monthly jobs'
     assert len(title) == 90
@@ -201,7 +201,11 @@ def test_real_post_build(tmp_path, monkeypatch):
             assert image.size == (1200, 630)
     sitemap = (site / "sitemap.xml").read_bytes()
     assert gzip.decompress((site / "sitemap.xml.gz").read_bytes()) == sitemap
-    for excluded in ("start-here", "showcase", "blog-authoring-guide"):
+    for excluded in ("start-here", "showcase"):
         assert excluded.encode() not in sitemap
         assert 'name="robots" content="noindex"' in (site / excluded / "index.html").read_text()
         assert f"/{excluded}/" in (site / "llms.txt").read_text()
+    assert b"blog-authoring-guide" not in sitemap
+    assert "blog-authoring-guide" not in (site / "llms.txt").read_text()
+    assert not (site / "blog-authoring-guide").exists()
+    assert not (site / "blog-authoring-guide.html").exists()

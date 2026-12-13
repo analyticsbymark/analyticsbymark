@@ -228,6 +228,10 @@ agents/
 claude.md
 CLAUDE.md
 .claude/
+/.agents/
+/docs/adal/
+/docs/private/
+/docs/newsletter-plan.md
 # Paid course slides (DataExpert.io) - never publish
 assets/*-expert-slides/
 claude_md_plan.md
