@@ -226,7 +226,14 @@ SECURITY_UPDATES.md
 # Agent system IP (kept in separate private repo)
 agents/
 claude.md
+CLAUDE.md
 .claude/
+/.agents/
+/docs/adal/
+/docs/private/
+/docs/newsletter-plan.md
+# Paid course slides (DataExpert.io) - never publish
+assets/*-expert-slides/
 claude_md_plan.md
 claude_md_changes.md
 **/brief.md

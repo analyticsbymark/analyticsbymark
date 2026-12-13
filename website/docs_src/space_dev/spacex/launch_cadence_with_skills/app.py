@@ -52,7 +52,7 @@ def phase_for_year(year: pd.Series) -> pd.Series:
 
 
 # ---------------------------------------------------------------------------
-# Load + shape the data ONCE at startup (Kirk Ch 8 / claude.md).
+# Load + shape the data ONCE at startup (Kirk Ch 8 / CLAUDE.md).
 # We keep TWO in-memory frames: RECORDS (one launch per row, for the table) and
 # YEARLY (aggregated counts, for the chart). Callbacks only filter these — they
 # never re-load or re-aggregate from the source.

@@ -500,7 +500,7 @@ def build_site(tmp_path, site, monkeypatch):
         shutil.copyfile(ROOT / "website/docs/blog/.authors.yml", docs / "blog/.authors.yml")
         (docs / "index.md").write_text("# Home\n")
         (docs / "blog/index.md").write_text("# Blog\n")
-        for page in ("start-here", "showcase", "blog-authoring-guide"):
+        for page in ("start-here", "showcase"):
             (docs / f"{page}.md").write_text(f"# {page}\n")
         (docs / "blog/posts/control.md").write_text(
             "---\ndate: {created: 2026-01-02}\ncategories: [Analytics]\nslug: control-post\n"
