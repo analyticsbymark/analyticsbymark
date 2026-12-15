@@ -248,3 +248,7 @@ website/drafts/
 
 # Local newsletter excerpts, previews and draft sync state
 /.newsletter/
+
+# Excel downloads: specs and built workbooks are committed (the Python template above ignores downloads/)
+!/docs/downloads/
+!/website/docs/assets/downloads/
