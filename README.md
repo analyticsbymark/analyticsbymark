@@ -111,6 +111,14 @@ If a write may have succeeded, don't retry or remove the local state. Inspect th
 
 In Bitly, go to Settings > Developer settings > API > Generate access token. Paste the token as `BITLY_API_TOKEN` in the repo-root `.env`, then run `uv run pytest -m bitly -rs` for the read-only checks. They skip if the token is blank.
 
+Links live in `docs/brand/links.yml`. Add them as pending, preview, then create:
+
+- `uv run python scripts/bitly_links.py add <post.md> --channels li,nl` adds share links for a post.
+- `uv run python scripts/bitly_links.py add-link --slug <slug> --dest newsletter,linkedin --channel xlsx` adds links placed inside content, such as a workbook, pointing at a destination from `destinations:`.
+- `sync` previews; `sync --apply` creates the links in Bitly. `list --slug <slug>` prints Markdown (`link:<key>`) and Excel `HYPERLINK` formats. `verify --slug <slug>` checks, read-only, that each created link points at its registry URL.
+
+Newsletter links carry UTMs. `website/docs/assets/javascripts/newsletter-utm.js` adds them to the subscriber's Buttondown tags as `<source>:<campaign>:<content>`. Allowed sources match the channels in `links.yml`.
+
 ## Deployment
 
 Push to `develop` (UAT) or `master` (production). GitHub Actions runs the tests, builds the site with `mkdocs build --strict`, and force-pushes the output to `gh-pages-uat` or `gh-pages-prod`. DigitalOcean serves from those branches.

@@ -18,7 +18,7 @@ Cookies are small text files stored on your device when you visit a website. The
 
 ## Newsletter sign-up
 
-When you submit a form for The Agentic Layer, it opens Buttondown in a new tab. We send Buttondown your email address and a tag identifying which part of the site you signed up from. Buttondown processes that information to manage your subscription. See [Buttondown's privacy policy](https://buttondown.com/legal/privacy) for details.
+When you submit a form for The Agentic Layer, it opens Buttondown in a new tab. We send Buttondown your email address and a tag identifying which part of the site you signed up from. If you arrived from one of our tracked links (for example, a link in a downloadable workbook), we also send a tag naming that link's source and campaign. It is read from the page address when you submit; nothing is stored on your device. Buttondown processes that information to manage your subscription. See [Buttondown's privacy policy](https://buttondown.com/legal/privacy) for details.
 
 ## Managing your preferences
 
