@@ -214,7 +214,12 @@ def add(post_path, channels=None, slug=None, url=None, dry_run=False,
     if not added:
         return 0
 
-    # Insert before the next top-level section, leaving comments and existing YAML intact.
+    registry_path.write_text(insert_entries(raw, added), encoding="utf-8")
+    return 0
+
+
+def insert_entries(raw, added):
+    """Insert pending entries at the end of links:, leaving comments and existing YAML intact."""
     lines = raw.splitlines(keepends=True)
     links_line = next((i for i, line in enumerate(lines) if line.strip() == "links:"), None)
     if links_line is None:
@@ -232,8 +237,118 @@ def add(post_path, channels=None, slug=None, url=None, dry_run=False,
         ])
         print(f"Added {key}: {entry['url']}")
     lines[section_end:section_end] = addition
-    registry_path.write_text("".join(lines), encoding="utf-8")
+    return "".join(lines)
+
+
+def site_url_from(mkdocs_path=MKDOCS):
+    match = re.search(r"^site_url:\s*['\"]?([^\s'\"]+)['\"]?\s*$", mkdocs_path.read_text(encoding="utf-8"), re.M)
+    if not match:
+        raise ValueError(f"site_url is missing from {mkdocs_path}.")
+    return match.group(1).rstrip("/")
+
+
+def plan_links(slug, dests, channel, placement=None, registry=None, site_url=""):
+    """Build (key, entry) pairs for links from a piece of content to named destinations."""
+    if not isinstance(slug, str) or not BACK_HALF.fullmatch(slug):
+        raise ValueError(f"Invalid slug {slug!r}; use lowercase letters, digits, or hyphens.")
+    if placement is not None and not BACK_HALF.fullmatch(placement):
+        raise ValueError(f"Invalid placement {placement!r}; use lowercase letters, digits, or hyphens.")
+    channels = registry.get("channels", {})
+    destinations = registry.get("destinations", {})
+    if channel not in channels:
+        raise ValueError(f"Unknown channel {channel!r}. Valid channels: {', '.join(channels)}.")
+    selected = [d.strip() for d in dests.split(",") if d.strip()] if isinstance(dests, str) else list(dests)
+    if not selected:
+        raise ValueError("Give at least one destination.")
+    params = channels[channel]
+    content = f"{channel}-{placement}" if placement else channel
+    entries = []
+    for dest in selected:
+        if dest not in destinations:
+            raise ValueError(f"Unknown destination {dest!r}. Valid destinations: {', '.join(destinations)}.")
+        target = destinations[dest]
+        if "path" in target:
+            base = f"{site_url}{target['path']}"
+        elif "url" in target:
+            base = target["url"]
+        else:
+            raise ValueError(f"Destination {dest!r} needs a path or url.")
+        if target.get("utm", "path" in target):
+            base = f"{base}?{urlencode({'utm_source': params['source'], 'utm_medium': params['medium'], 'utm_campaign': slug, 'utm_content': content})}"
+        key = f"{slug}-{content}-{dest}"
+        if not BACK_HALF.fullmatch(key):
+            raise ValueError(f"Back-half {key!r} is longer than 50 characters; pass a shorter --slug.")
+        label = f"{params['source']} {placement}" if placement else params["source"]
+        entries.append((key, {
+            "url": base, "back_half": key, "short_url": "", "status": "pending",
+            "title": f"{target.get('title', dest.title())} - {slug} ({label})",
+            "tags": [slug, params["source"], dest],
+        }))
+    return entries
+
+
+def add_link(slug, dests, channel, placement=None, dry_run=False,
+             registry_path=REGISTRY, mkdocs_path=MKDOCS):
+    """Add pending links from one piece of content (post, file, page) to named destinations."""
+    raw = registry_path.read_text(encoding="utf-8")
+    registry = yaml.safe_load(raw)
+    existing = registry.setdefault("links", {}) or {}
+    entries = plan_links(slug, dests, channel, placement, registry, site_url_from(mkdocs_path))
+    back_halves = {entry.get("back_half"): key for key, entry in existing.items()}
+    added = []
+    for key, entry in entries:
+        if key in existing:
+            same = existing[key].get("url") == entry["url"]
+            print(f"Skipped existing {key}" + ("" if same else f" (registry URL differs: {existing[key].get('url')})"))
+        elif entry["back_half"] in back_halves:
+            raise ValueError(f"Back-half {entry['back_half']!r} is already used by {back_halves[entry['back_half']]!r}.")
+        else:
+            added.append((key, entry))
+    if dry_run:
+        for key, entry in added:
+            print(f"Would add {key}: {entry['url']}")
+        return 0
+    if added:
+        registry_path.write_text(insert_entries(raw, added), encoding="utf-8")
     return 0
+
+
+def list_links(slug=None, registry_path=REGISTRY):
+    """Print registry links (optionally one slug's) with ready-to-paste formats."""
+    registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    rows = [(k, e) for k, e in (registry.get("links") or {}).items()
+            if slug is None or slug in (e.get("tags") or []) or k.startswith(f"{slug}-")]
+    if not rows:
+        print("No matching links.")
+    for key, entry in rows:
+        short = entry.get("short_url") or f"(pending) https://{registry['domain']}/{entry['back_half']}"
+        print(f"{key}\t{entry.get('status')}\t{short}\n  -> {entry['url']}")
+        if entry.get("status") == "created":
+            tags = entry.get("tags") or []
+            dest = registry.get("destinations", {}).get(tags[-1], {}) if tags else {}
+            text = dest.get("label") or entry.get("title", key)
+            print(f"  markdown: link:{key}\n  excel:    =HYPERLINK(\"{short}\",\"{text}\")")
+    return 0
+
+
+def verify(slug=None, registry_path=REGISTRY, env_path=None):
+    """Read-only: confirm each created link's Bitly long URL matches the registry."""
+    registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    values = dotenv_values(env_path or ROOT / ".env", interpolate=False)
+    token = (values.get("BITLY_API_TOKEN") or "").strip()
+    if not token:
+        raise RuntimeError("BITLY_API_TOKEN is missing from .env.")
+    domain, failures = registry["domain"], 0
+    for key, entry in (registry.get("links") or {}).items():
+        if entry.get("status") != "created" or (slug and slug not in (entry.get("tags") or []) and not key.startswith(f"{slug}-")):
+            continue
+        bitlink = f"{domain}/{entry['back_half']}"
+        path = f"/bitlinks/{quote(bitlink, safe='/')}"
+        found = request("GET", path, token, allow_redirects=False).json().get("long_url")
+        ok = found == entry["url"]
+        failures += not ok
+        print(f"{'OK  ' if ok else 'DIFF'} {key}: {found}" + ("" if ok else f" (registry: {entry['url']})"))
+    return 1 if failures else 0
 
 
 def main(argv=None):
@@ -248,10 +363,26 @@ def main(argv=None):
     add_parser.add_argument("--slug")
     add_parser.add_argument("--url", help="override the public post URL")
     add_parser.add_argument("--dry-run", action="store_true", help="print entries without writing")
+    link_parser = subparsers.add_parser("add-link", help="add pending links from a piece of content to named destinations")
+    link_parser.add_argument("--slug", required=True, help="content slug, used as utm_campaign")
+    link_parser.add_argument("--dest", required=True, help="comma-separated destination keys from links.yml")
+    link_parser.add_argument("--channel", required=True, help="channel key from links.yml (where the link is placed)")
+    link_parser.add_argument("--placement", help="optional position within the content, e.g. cover")
+    link_parser.add_argument("--dry-run", action="store_true", help="print entries without writing")
+    list_parser = subparsers.add_parser("list", help="print links with ready-to-paste formats")
+    list_parser.add_argument("--slug")
+    verify_parser = subparsers.add_parser("verify", help="read-only check that created links point at the registry URL")
+    verify_parser.add_argument("--slug")
     args = parser.parse_args(argv)
     try:
         if args.command == "sync":
             return sync(apply=args.apply, meta=args.meta)
+        if args.command == "add-link":
+            return add_link(args.slug, args.dest, args.channel, args.placement, dry_run=args.dry_run)
+        if args.command == "list":
+            return list_links(args.slug)
+        if args.command == "verify":
+            return verify(args.slug)
         return add(args.post, channels=args.channels, slug=args.slug, url=args.url, dry_run=args.dry_run)
     except Exception as exc:
         print(f"Error: {redact(exc, (dotenv_values(ROOT / '.env', interpolate=False).get('BITLY_API_TOKEN') or '').strip())}", file=sys.stderr)

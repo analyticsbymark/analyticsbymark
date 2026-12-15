@@ -1,6 +1,8 @@
 # Workflow: add post links as pending, run sync to preview, then sync --apply to create them.
 # Naming: <destination>-<placement> for site links; <post-slug>-<channel> for distribution.
 # Add UTM parameters to long URLs of distribution links.
+# Newsletter links: point at the /newsletter/ page with utm_source/utm_campaign (and optional utm_content);
+# newsletter-utm.js turns those into a Buttondown tag. New channel sources must also be added to its SOURCES list.
 domain: analyticsbymark.link
 links:
   linkedin-pill:
@@ -30,3 +32,18 @@ channels:
   buffer:
     source: buffer
     medium: social
+  xlsx:
+    source: excel
+    medium: download
+# Where content links can point. path = on site_url (UTMs added); url = external (no UTMs unless utm: true).
+# label = reader-facing link text printed by `list` (e.g. for Excel HYPERLINK).
+# Used by: bitly_links.py add-link --slug <slug> --dest newsletter,linkedin --channel xlsx [--placement cover]
+destinations:
+  newsletter:
+    path: /newsletter/
+    title: Newsletter
+    label: Join The Agentic Layer
+  linkedin:
+    url: https://www.linkedin.com/in/markcooper91/
+    title: LinkedIn
+    label: Follow Mark on LinkedIn

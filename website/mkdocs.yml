@@ -169,4 +169,5 @@ extra_css:
 extra_javascript:
   - assets/javascripts/copy-agentic.js
   - assets/javascripts/newsletter-cta.js
+  - assets/javascripts/newsletter-utm.js
   - assets/javascripts/follow-pill.js
