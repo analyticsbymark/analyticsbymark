@@ -154,3 +154,23 @@ def test_real_registry_destinations_are_safe():
     destinations = data["destinations"]
     assert destinations["newsletter"]["path"] == "/newsletter/"
     assert all("buttondown" not in str(d).lower() for d in destinations.values())
+
+
+def test_extra_tags_follow_defaults_without_duplicates(files, capsys):
+    registry, config = files
+    bitly.add_link("sample-kit", "newsletter", "xlsx", registry_path=registry, mkdocs_path=config,
+                   tags=["card-p1-joins", "villain-join-juggler", "excel"])
+    entry = load(registry)["links"]["sample-kit-xlsx-newsletter"]
+    assert entry["tags"] == ["sample-kit", "excel", "newsletter", "card-p1-joins", "villain-join-juggler"]
+
+
+def test_extra_tags_shown_in_dry_run_and_validated(files, capsys):
+    registry, config = files
+    before = registry.read_text(encoding="utf-8")
+    bitly.add_link("sample-kit", "newsletter", "xlsx", dry_run=True, registry_path=registry, mkdocs_path=config,
+                   tags=["course-03-spark"])
+    assert "tags=['sample-kit', 'excel', 'newsletter', 'course-03-spark']" in capsys.readouterr().out
+    with pytest.raises(ValueError, match="Invalid tag"):
+        bitly.add_link("sample-kit", "newsletter", "xlsx", registry_path=registry, mkdocs_path=config,
+                       tags=["Card P1"])
+    assert registry.read_text(encoding="utf-8") == before
