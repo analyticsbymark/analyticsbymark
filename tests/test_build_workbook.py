@@ -168,6 +168,10 @@ def test_unknown_name_and_bad_cell_are_errors(env):
 def test_committed_specs_parse_and_downloads_carry_credit():
     for path in (ROOT / "docs/downloads").glob("*.yml"):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if "card" in data:  # practice-card workbook (built by the private card builder); no course fields in public
+            assert data["slug"] == path.stem and data["card"] in {"P1", "P2", "P3", "P4", "P5"}
+            assert "module" not in data and "angle" not in data and data.get("expect")
+            continue
         assert data["slug"] == path.stem and data["data"]["source"] == "ll2-prod"
         assert len(data["data"]["columns"]) <= wbmod.MAX_COLUMNS
         assert not any(wbmod.DENIED.search(field) for field in data["data"]["columns"].values())

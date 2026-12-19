@@ -247,12 +247,18 @@ def site_url_from(mkdocs_path=MKDOCS):
     return match.group(1).rstrip("/")
 
 
-def plan_links(slug, dests, channel, placement=None, registry=None, site_url=""):
-    """Build (key, entry) pairs for links from a piece of content to named destinations."""
+def plan_links(slug, dests, channel, placement=None, registry=None, site_url="", tags=()):
+    """Build (key, entry) pairs for links from a piece of content to named destinations.
+
+    tags: extra Bitly tags (e.g. the content's theme: card-p1-joins, villain-join-juggler), added after the defaults.
+    """
     if not isinstance(slug, str) or not BACK_HALF.fullmatch(slug):
         raise ValueError(f"Invalid slug {slug!r}; use lowercase letters, digits, or hyphens.")
     if placement is not None and not BACK_HALF.fullmatch(placement):
         raise ValueError(f"Invalid placement {placement!r}; use lowercase letters, digits, or hyphens.")
+    for tag in tags:
+        if not isinstance(tag, str) or not BACK_HALF.fullmatch(tag):
+            raise ValueError(f"Invalid tag {tag!r}; use lowercase letters, digits, or hyphens (at most 50).")
     channels = registry.get("channels", {})
     destinations = registry.get("destinations", {})
     if channel not in channels:
@@ -282,18 +288,18 @@ def plan_links(slug, dests, channel, placement=None, registry=None, site_url="")
         entries.append((key, {
             "url": base, "back_half": key, "short_url": "", "status": "pending",
             "title": f"{target.get('title', dest.title())} - {slug} ({label})",
-            "tags": [slug, params["source"], dest],
+            "tags": list(dict.fromkeys([slug, params["source"], dest, *tags])),
         }))
     return entries
 
 
 def add_link(slug, dests, channel, placement=None, dry_run=False,
-             registry_path=REGISTRY, mkdocs_path=MKDOCS):
+             registry_path=REGISTRY, mkdocs_path=MKDOCS, tags=()):
     """Add pending links from one piece of content (post, file, page) to named destinations."""
     raw = registry_path.read_text(encoding="utf-8")
     registry = yaml.safe_load(raw)
     existing = registry.setdefault("links", {}) or {}
-    entries = plan_links(slug, dests, channel, placement, registry, site_url_from(mkdocs_path))
+    entries = plan_links(slug, dests, channel, placement, registry, site_url_from(mkdocs_path), tags=tags)
     back_halves = {entry.get("back_half"): key for key, entry in existing.items()}
     added = []
     for key, entry in entries:
@@ -306,7 +312,7 @@ def add_link(slug, dests, channel, placement=None, dry_run=False,
             added.append((key, entry))
     if dry_run:
         for key, entry in added:
-            print(f"Would add {key}: {entry['url']}")
+            print(f"Would add {key}: {entry['url']}  tags={entry['tags']}")
         return 0
     if added:
         registry_path.write_text(insert_entries(raw, added), encoding="utf-8")
@@ -368,6 +374,8 @@ def main(argv=None):
     link_parser.add_argument("--dest", required=True, help="comma-separated destination keys from links.yml")
     link_parser.add_argument("--channel", required=True, help="channel key from links.yml (where the link is placed)")
     link_parser.add_argument("--placement", help="optional position within the content, e.g. cover")
+    link_parser.add_argument("--tag", action="append", default=[], dest="tags",
+                             help="extra Bitly tag, repeatable (e.g. card-p1-joins)")
     link_parser.add_argument("--dry-run", action="store_true", help="print entries without writing")
     list_parser = subparsers.add_parser("list", help="print links with ready-to-paste formats")
     list_parser.add_argument("--slug")
@@ -378,7 +386,7 @@ def main(argv=None):
         if args.command == "sync":
             return sync(apply=args.apply, meta=args.meta)
         if args.command == "add-link":
-            return add_link(args.slug, args.dest, args.channel, args.placement, dry_run=args.dry_run)
+            return add_link(args.slug, args.dest, args.channel, args.placement, dry_run=args.dry_run, tags=args.tags)
         if args.command == "list":
             return list_links(args.slug)
         if args.command == "verify":
