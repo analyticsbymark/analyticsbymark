@@ -288,6 +288,18 @@ def main():
         if args.host == "prod":
             migrate_production(root)
         run(args.host, root)
+    refresh_map()
+
+
+def refresh_map():
+    """Rewrite data_map.md so the profile (and its practice-card candidates) matches the cache."""
+    try:
+        from ll2_profile import profile  # local import: ll2_profile imports this module
+
+        profile(ROOT)
+        log(f"Data map refreshed: {ROOT / 'data_map.md'}")
+    except Exception as exc:  # never lose a download over a profile error
+        log(f"Data map not refreshed ({exc}); run scripts/ll2_profile.py.")
 
 
 if __name__ == "__main__":
