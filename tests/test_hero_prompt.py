@@ -37,14 +37,15 @@ def write_post(directory, name="post.md", **meta):
 
 
 def test_style_file_shape():
-    assert STYLE["status"] == "placeholder"
+    statuses = {"placeholder", "approved"}  # Mark approves art when it is finished
+    assert STYLE["status"] in statuses
     assert STYLE["active_style"] == "abstract"
     assert set(STYLE["styles"]) == {"abstract", "mascot"}
     assert set(STYLE["villains"]) == VILLAINS
     for villain in STYLE["villains"].values():
         assert villain["name"] and villain["problem"] and villain["subject"]
-        assert villain["status"] == "placeholder"
-    assert all(style["status"] == "placeholder" for style in STYLE["styles"].values())
+        assert villain["status"] in statuses
+    assert all(style["status"] in statuses for style in STYLE["styles"].values())
     assert STYLE["brand"]["size"] == {"width": 1200, "height": 630, "format": "webp"}
     negative = STYLE["brand"]["negative_prompt"]
     for banned in ("text", "logos", "watermarks", "real people", "insurance company brands"):
