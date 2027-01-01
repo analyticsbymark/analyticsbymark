@@ -39,7 +39,7 @@ def write_post(directory, name="post.md", **meta):
 def test_style_file_shape():
     statuses = {"placeholder", "approved"}  # Mark approves art when it is finished
     assert STYLE["status"] in statuses
-    assert STYLE["active_style"] == "abstract"
+    assert STYLE["active_style"] == "mascot"
     assert set(STYLE["styles"]) == {"abstract", "mascot"}
     assert set(STYLE["villains"]) == VILLAINS
     for villain in STYLE["villains"].values():
@@ -64,20 +64,21 @@ def test_prompt_has_villain_subject_style_and_palette(tmp_path):
     result = hero.build(post, root=tmp_path)
     prompt = result["prompt"]
     assert " ".join(STYLE["villains"]["join-juggler"]["subject"].split()) in " ".join(prompt.split())
-    assert STYLE["styles"]["abstract"]["prompt"].strip() in prompt
+    assert STYLE["styles"]["mascot"]["prompt"].strip() in prompt
+    assert "except lettering that forms part of the villain's own body" in prompt
     for colour in STYLE["brand"]["palette"]:
         assert colour["hex"] in prompt
-    assert result["style"] == "abstract" and result["villain_name"] == "The Join Juggler"
+    assert result["style"] == "mascot" and result["villain_name"] == "The Join Juggler"
     assert (result["width"], result["height"]) == (1200, 630)
     assert "watermarks" in result["negative_prompt"]
 
 
 def test_style_override(tmp_path):
     post = write_post(tmp_path, villain="join-juggler")
-    result = hero.build(post, style="mascot", root=tmp_path)
-    assert result["style"] == "mascot"
-    assert STYLE["styles"]["mascot"]["prompt"].strip() in result["prompt"]
-    assert STYLE["styles"]["abstract"]["prompt"].strip() not in result["prompt"]
+    result = hero.build(post, style="abstract", root=tmp_path)
+    assert result["style"] == "abstract"
+    assert STYLE["styles"]["abstract"]["prompt"].strip() in result["prompt"]
+    assert STYLE["styles"]["mascot"]["prompt"].strip() not in result["prompt"]
     with pytest.raises(hero.HeroPromptError, match="abstract, mascot"):
         hero.build(post, style="watercolour", root=tmp_path)
 
@@ -127,3 +128,49 @@ def test_install_crops_to_webp(tmp_path):
     with pytest.raises(hero.HeroPromptError, match="--force"):
         hero.install(src, dest)
     hero.install(src, dest, force=True)
+
+
+def video_root(tmp_path):
+    reference = tmp_path / STYLE["villains"]["captain-manual"]["reference"]
+    reference.parent.mkdir(parents=True)
+    reference.write_bytes(b"png")
+    return tmp_path
+
+
+def test_finished_villains_have_a_reference_picture():
+    for villain in STYLE["villains"].values():
+        if villain.get("reference"):
+            assert (ROOT / villain["reference"]).is_file()
+            assert villain["personality"] and villain["motion"]
+            assert re.fullmatch(r"#[0-9A-F]{6}", villain["accent"]["hex"])
+            assert set(villain["accent"]) == {"hex", "role"}
+
+
+def test_hero_prompt_includes_accent_and_reference(tmp_path):
+    result = hero.build(write_post(tmp_path, villain="captain-manual"), root=tmp_path)
+    captain = STYLE["villains"]["captain-manual"]
+    assert captain["accent"]["hex"] in result["prompt"]
+    assert result["reference"] == captain["reference"]
+    assert captain["reference"] in hero.render(result)
+
+
+def test_video_brief_uses_post_and_character(tmp_path):
+    root = video_root(tmp_path)
+    post = write_post(root, villain="captain-manual", summary="Stop pasting.", key_points=["Automate it"])
+    brief = hero.video_brief(post, root=root)
+    captain = STYLE["villains"]["captain-manual"]
+    for text in ("Joins that behave", "Stop pasting.", "- Automate it", captain["reference"],
+                 " ".join(captain["motion"].split()), "9:16", "minimax-h3", "Generate nothing until I approve"):
+        assert text in brief
+
+
+def test_video_brief_refusals(tmp_path):
+    root = video_root(tmp_path)
+    with pytest.raises(hero.HeroPromptError, match="needs a `villain:`"):
+        hero.video_brief(write_post(root), root=root)
+    with pytest.raises(hero.HeroPromptError, match="not ready for video"):
+        hero.video_brief(write_post(root, villain="ref-reaper"), root=root)
+    drafts = root / "website/drafts"
+    drafts.mkdir(parents=True)
+    with pytest.raises(hero.HeroPromptError, match="drafts stay private"):
+        hero.video_brief(write_post(drafts, villain="captain-manual"), root=root)

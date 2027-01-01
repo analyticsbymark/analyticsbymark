@@ -4,6 +4,7 @@
     uv run python scripts/hero_prompt.py POST --style mascot      # try another preset
     uv run python scripts/hero_prompt.py POST --json              # machine-readable
     uv run python scripts/hero_prompt.py POST --install chosen.png [--force]
+    uv run python scripts/hero_prompt.py POST --video             # short-video brief for AdaL
 
 Reads `title`, `description`, `villain`, `slug`, `image` and `dummy` from the post's
 front matter and the style from docs/brand/image_style.yml. It never calls an image
@@ -88,6 +89,8 @@ def build(post_path, style=None, style_file=STYLE_FILE, root=ROOT):
         )
 
     palette = ", ".join(f"{p['hex']} ({p['role']})" for p in brand["palette"])
+    if villain and villain.get("accent"):
+        palette += f", plus {villain['accent']['hex']} ({villain['accent']['role']})"
     theme = meta.get("description") or meta.get("title") or ""
     lines = [
         styles[style_name]["prompt"].strip(),
@@ -96,7 +99,7 @@ def build(post_path, style=None, style_file=STYLE_FILE, root=ROOT):
         f"Setting: {brand['motif'].strip()}",
         f"Palette: use only these brand colours: {palette}.",
         f"Composition: {brand['composition'].strip()}",
-        "No text, letters, numbers or logos anywhere in the image.",
+        " ".join(brand["text_rule"].split()),
     ]
     size = brand["size"]
     out = output_path(meta, post_path, root)
@@ -111,6 +114,7 @@ def build(post_path, style=None, style_file=STYLE_FILE, root=ROOT):
         "villain": villain_slug,
         "villain_name": villain["name"] if villain else None,
         "villain_status": villain.get("status") if villain else None,
+        "reference": villain.get("reference") if villain else None,
         "style": style_name,
         "style_status": styles[style_name].get("status"),
         "style_file_status": cfg.get("status"),
@@ -121,6 +125,59 @@ def build(post_path, style=None, style_file=STYLE_FILE, root=ROOT):
         "aspect_ratio": "16:9",
         "output_path": out_display,
     }
+
+
+def video_brief(post_path, style_file=STYLE_FILE, root=ROOT):
+    """Return a short-video brief for AdaL, using only the post's front matter and title."""
+    root = Path(root)
+    drafts = {root / DRAFTS, Path(os.environ.get("ABM_DRAFTS_DIR") or root / DRAFTS)}
+    if any(Path(post_path).resolve().is_relative_to(d.resolve()) for d in drafts):
+        raise HeroPromptError(f"{post_path}: drafts stay private; promote the post first")
+    meta = front_matter(post_path)
+    cfg = load_style(style_file)
+    result = build(post_path, style_file=style_file, root=root)
+    villain = cfg["villains"].get(result["villain"]) if result["villain"] else None
+    if villain is None:
+        raise HeroPromptError(f"{post_path}: a video needs a `villain:` in the front matter")
+    missing = [key for key in ("reference", "personality", "motion") if not villain.get(key)]
+    if missing:
+        raise HeroPromptError(f"{result['villain']}: not ready for video, missing {', '.join(missing)}")
+    if not (root / villain["reference"]).is_file():
+        raise HeroPromptError(f"{villain['reference']}: reference picture not found")
+
+    heading = re.search(r"^# (.+)$", Path(post_path).read_text(encoding="utf-8-sig"), re.M)
+    title = meta.get("title") or (heading.group(1).strip() if heading else result["villain_name"])
+    video = cfg["video"]
+    palette = ", ".join(f"{p['hex']} ({p['role']})" for p in cfg["brand"]["palette"])
+    if villain.get("accent"):
+        palette += f", plus {villain['accent']['hex']} ({villain['accent']['role']})"
+
+    def flat(text):
+        return " ".join(str(text or "").split())
+
+    return "\n".join([
+        f"Make a {video['seconds']}-second {video['aspect_ratio']} video summarising this blog post.",
+        "",
+        f"Post: {flat(title)}",
+        f"Summary: {flat(meta.get('summary') or meta.get('description'))}",
+        "Key points:",
+        *[f"- {flat(point)}" for point in meta.get("key_points") or []],
+        "",
+        f"Character reference picture (attach to every clip): {villain['reference']}",
+        f"Character: {flat(villain['subject'])}",
+        f"Personality: {flat(villain['personality'])}",
+        f"Movement: {flat(villain['motion'])}",
+        f"Problem it stands for: {flat(villain['problem'])}",
+        "",
+        f"Video model for the character clips: {video['model']}",
+        f"Structure: {flat(video['structure'])}",
+        f"Style: {flat(cfg['styles'][result['style']]['prompt'])}",
+        f"Palette: {palette}.",
+        f"Rules: {flat(video['rules'])}",
+        f"Avoid: {result['negative_prompt']}",
+        "",
+        "Show me the script, shot list and estimated cost first. Generate nothing until I approve.",
+    ])
 
 
 def install(src, dest, width=1200, height=630, force=False):
@@ -146,6 +203,7 @@ def render(result):
         f"size:      {result['width']}x{result['height']} WebP "
         f"(generate at {result['aspect_ratio']}, then --install crops to 1.91:1)",
         f"output:    {result['output_path']}",
+        *([f"reference: {result['reference']} (attach as an input image)"] if result["reference"] else []),
         "",
         "PROMPT:",
         result["prompt"],
@@ -166,8 +224,12 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
     parser.add_argument("--install", metavar="IMAGE", help="crop/resize IMAGE to the output path")
     parser.add_argument("--force", action="store_true", help="with --install, overwrite")
+    parser.add_argument("--video", action="store_true", help="print a short-video brief for AdaL")
     args = parser.parse_args(argv)
     try:
+        if args.video:
+            print(video_brief(args.post, style_file=args.style_file))
+            return 0
         result = build(args.post, style=args.style, style_file=args.style_file)
         if args.install:
             install(args.install, ROOT / result["output_path"],

@@ -2,7 +2,7 @@
 #
 # WHAT is drawn (villains.<slug>.subject) is kept separate from HOW it is drawn
 # (styles.<name>.prompt). To switch art direction, change ONE line: `active_style:`.
-# To try a style for one image without switching: hero_prompt.py POST --style mascot
+# To try a style for one image without switching: hero_prompt.py POST --style abstract
 #
 # Statuses: `placeholder` (draft wording, not signed off) -> `approved`.
 # The production guard (scripts/check_no_dummy_posts.py) fails if a REAL post uses a
@@ -13,7 +13,7 @@
 # tests/test_hero_prompt.py checks they still match. Update both together.
 
 status: placeholder
-active_style: abstract
+active_style: mascot
 
 brand:
   size: {width: 1200, height: 630, format: webp}
@@ -35,8 +35,13 @@ brand:
   default_subject: >-
     Orderly rows of data blocks clicking neatly into a clean, well-structured table,
     suggesting tidy, trustworthy insurance data ready for analysis.
+  # Some villains are built from lettering (#REF!, J, NULL, 312), so that is allowed.
+  text_rule: >-
+    No text, letters, numbers or logos anywhere in the image, except lettering that
+    forms part of the villain's own body or costume. No name plates or captions.
   negative_prompt: >-
-    text, letters, numbers, words, captions, logos, watermarks, signatures,
+    background text, stray letters or numbers, captions, name plates, speech bubbles,
+    logos, software product logos, watermarks, signatures,
     real people, celebrities, photographs of people, insurance company brands or
     trademarks, cluttered backgrounds, photorealism
 
@@ -50,7 +55,7 @@ styles:
       nodes and connecting lines) rather than human figures or faces. Clean edges,
       generous negative space, minimal two-tone shading, no photorealism.
   mascot:
-    status: placeholder
+    status: approved
     label: Mascot (friendly recurring cartoon character)
     prompt: >-
       Friendly cartoon illustration with a recurring cast. Draw the villain as an
@@ -59,8 +64,27 @@ styles:
       Playful and mischievous, never menacing or grotesque. Flat colour with light
       cel shading.
 
+# Short videos (hero_prompt.py POST --video). Prints a brief for AdaL's video mode.
+video:
+  model: minimax-h3  # tested 2027-01-01; keeps the character and lettering steady
+  aspect_ratio: "9:16"
+  seconds: 20
+  structure: >-
+    1) Hook, 0-4s: the villain doing its habit, and the problem in one line.
+    2) Lesson, 4-15s: the key points as simple drawn cards, one idea at a time.
+    3) Close, 15-20s: the better way, then "Read the post and join the newsletter".
+  rules: >-
+    Generate footage only for the villain, in one or two clips of 4-5 seconds. Draw every
+    card, number and caption in the editor, never inside generated footage, so the
+    wording stays exact. Use only facts from this brief; invent no figures or quotes.
+    Burn in captions, because most people watch with the sound off. Use a narrator's
+    voice-over; the villain never speaks.
+
 # One villain per post, set with `villain: <slug>` in front matter.
 # Source: CLAUDE.md, SB7 BrandScript, "The Villains". Subjects are style-neutral.
+# Finished characters also have: `reference` (the master picture, attach it to every
+# image or video request), `accent` (one extra colour), `personality` and `motion`
+# (how it behaves and moves in video).
 villains:
   ref-reaper:
     name: "#REF!Reaper"
@@ -82,10 +106,28 @@ villains:
     name: Captain Manual
     problem: Scalability and automation. Manual copy-paste and repetitive human steps.
     subject: >-
-      A tireless, well-meaning captain endlessly carrying identical copied blocks from
-      one grid to another in a loop, swapping calendar pages by hand: never wrong,
-      but clearly not scalable.
-    status: placeholder
+      A living stack of paper, not a person: two identical rectangular pages, a white
+      one in front and a blank mint-green one offset behind it like a copy icon. Its
+      pirate outfit is improvised from office supplies: a hat folded from a spreadsheet
+      printout, a square gold sticky note on a gold strap as an eyepatch, and a short,
+      chewed pencil stub as a peg leg. It has one heavy-lidded, tired eye and no mouth,
+      nose, eyebrows or hair. Its arms and other leg are plain dark green tubes with
+      mitten hands. The front page reads exactly "EAT SLEEP COPY PASTE REPEAT". Keep a
+      pale area behind it so its dark arms and legs stay visible.
+    reference: docs/brand/villains/captain-manual.png
+    accent: {hex: "#E7B846", role: "muted gold, for the sticky note, strap and pencil only"}
+    personality: >-
+      Proud, dependable, stubborn and quietly worn out after years of doing the same
+      task by hand. Sympathetic and gently funny, never stupid, scary or angry. It's not
+      wrong, just not scalable.
+    motion: >-
+      Slow, heavy and repetitive, always returning to hands on hips. It walks with an
+      uneven step and the pencil leg taps and leaves a small pencil mark. Signature
+      action: it peels an identical page off its back, sets it down, sighs so the whole
+      page sags, then does it again. Feeling shows only through the eyelid, the sag of
+      the page and the tilt of the hat. The body stays flat and stiff like paper, and
+      the two pages, eyepatch side and lettering never change.
+    status: approved
   null-and-void:
     name: Null & Void
     problem: Data quality and consistency. Missing values and wrong data types.
