@@ -247,12 +247,45 @@ villains:
     status: approved
   join-juggler:
     name: The Join Juggler
-    problem: Data modelling and accessibility. Too many joins to get an almost-right dataset.
+    problem: >-
+      Data modelling and accessibility. Tables that weren't designed with the solution in
+      mind, so it takes too many joins to get an almost-right dataset. The fix is to bring
+      in the actuary, as the subject expert, when the table is designed: a good table
+      needs fewer joins.
     subject: >-
-      A harried juggler keeping several separate table blocks in the air, coloured key
-      threads trailing between them that almost, but not quite, connect, above a
-      nearly complete dataset that is still missing one piece.
-    status: placeholder
+      A giant, chunky capital letter J with slight depth, in muted green, not a person.
+      The J is its whole body, leaning to the left and balancing on one short dark leg with
+      the other foot kicked up. Its two eyes are uneven, each under a flat straight lid:
+      the left one almost closed and looking left, the right one more open and looking
+      right. It has no mouth, nose or eyebrows. Its dark tube arms end in open mitten
+      hands, palms up, juggling five pairs of flat outlined circles in an arc, which are
+      join diagrams. From lower left to lower right: left circle and overlap pink; only
+      the overlap pink; both circles pink; right circle and overlap pink; and last, two
+      empty white circles that do not touch, falling past its hand. Keep a pale area
+      behind it so its dark arms and legs stay visible.
+    reference: docs/brand/villains/join-juggler.png
+    accent: {hex: "#C9708A", role: "dusty pink, for the filled parts of the join circles only"}
+    personality: >-
+      Hard-working, overstretched and determined to keep everything in the air. It is not
+      to blame: it was handed tables nobody designed around the question. Gently funny,
+      never sad, angry or frightening.
+    motion: >-
+      Always wobbling on one foot, close to losing control but never falling over.
+      Signature action: the last pair of circles, the join that doesn't meet, slips past
+      its hand and it lurches after it. Feeling shows only through the two flat lids, the
+      pupils and the lean. The J stays rigid like a wooden letter. Every pair keeps its
+      own pink and white areas exactly, the circles never merge, split or change size, and
+      there are always five pairs. The empty pair never touches or fills in.
+    joke: "Nobody asked the actuary."
+    clip: >-
+      It wobbles on one foot while the four overlapping pairs bob gently up and down in
+      their places. The two empty circles at the lower right drop a little further past
+      its hand. Its right pupil follows them down, and it lurches to the right and stretches
+      its hand out to catch them. It just manages to bat them back up to where they began,
+      then wobbles back to its starting lean. The pairs never swap places, and their pink
+      and white areas never change. Sound: a few light juggling taps, one quick wobble and
+      a soft pat.
+    status: approved
   disruptive-drifter:
     name: Disruptive Drifter
     problem: Data reliability and stability. Late, unpredictable feeds and shifting formats.
