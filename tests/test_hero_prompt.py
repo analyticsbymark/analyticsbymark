@@ -178,3 +178,31 @@ def test_video_brief_refusals(tmp_path):
     drafts.mkdir(parents=True)
     with pytest.raises(hero.HeroPromptError, match="drafts stay private"):
         hero.video_brief(write_post(drafts, villain="captain-manual"), root=root)
+
+
+def test_intro_brief_needs_no_post(tmp_path):
+    root = video_root(tmp_path)
+    captain = STYLE["villains"]["captain-manual"]
+    brief = hero.intro_brief("captain-manual", root=root)
+    for text in ("introducing Captain Manual", "15-second 9:16", captain["reference"],
+                 " ".join(captain["motion"].split()), "Generate nothing until I approve"):
+        assert text in brief
+    with pytest.raises(hero.HeroPromptError, match="Valid villains: captain-manual"):
+        hero.intro_brief("spreadsheet-goblin", root=root)
+
+
+def test_intro_works_for_every_finished_villain(capsys):
+    for slug, villain in STYLE["villains"].items():
+        if villain.get("reference"):
+            assert hero.main(["--intro", slug]) == 0
+            assert villain["name"] in capsys.readouterr().out
+            assert hero.main(["--clip", slug]) == 0
+            out = capsys.readouterr().out
+            assert " ".join(villain["clip"].split()) in out and "duration_seconds: 4" in out
+            assert (villain.get("clip_reference") or villain["reference"]) in out
+
+
+def test_intro_and_post_are_exclusive(tmp_path):
+    for argv in ([], [str(write_post(tmp_path)), "--intro", "captain-manual"]):
+        with pytest.raises(SystemExit):
+            hero.main(argv)

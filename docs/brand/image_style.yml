@@ -64,7 +64,10 @@ styles:
       Playful and mischievous, never menacing or grotesque. Flat colour with light
       cel shading.
 
-# Short videos (hero_prompt.py POST --video). Prints a brief for AdaL's video mode.
+# Short videos. Both commands print a brief for AdaL's video mode:
+#   hero_prompt.py POST --video             summarise a post with its villain
+#   hero_prompt.py --intro captain-manual   introduce a villain, e.g. on LinkedIn
+#   hero_prompt.py --clip captain-manual    a 4-second looping joke, one shot, no voice
 video:
   model: minimax-h3  # tested 2027-01-01; keeps the character and lettering steady
   aspect_ratio: "9:16"
@@ -73,6 +76,15 @@ video:
     1) Hook, 0-4s: the villain doing its habit, and the problem in one line.
     2) Lesson, 4-15s: the key points as simple drawn cards, one idea at a time.
     3) Close, 15-20s: the better way, then "Read the post and join the newsletter".
+  clip_seconds: 4
+  intro_seconds: 15
+  intro_structure: >-
+    1) Hook, 0-3s: the everyday problem in one line the viewer will recognise, with the
+    villain already on screen and moving. No logo or title card first.
+    2) Meet the villain, 3-11s: its name on a drawn card, its signature action, then the
+    problem it stands for in plain words.
+    3) Close, 11-15s: one hopeful line that it can be beaten, then "Join the newsletter
+    at analyticsbymark.blog".
   rules: >-
     Generate footage only for the villain, in one or two clips of 4-5 seconds. Draw every
     card, number and caption in the editor, never inside generated footage, so the
@@ -84,7 +96,9 @@ video:
 # Source: CLAUDE.md, SB7 BrandScript, "The Villains". Subjects are style-neutral.
 # Finished characters also have: `reference` (the master picture, attach it to every
 # image or video request), `accent` (one extra colour), `personality` and `motion`
-# (how it behaves and moves in video).
+# (how it behaves and moves in video), `joke` (the line added to a 4-second clip
+# afterwards by scripts/villain_clip.py) and `clip` (what happens in that clip). A clip can use
+# its own picture and description with `clip_reference` and `clip_subject`.
 villains:
   ref-reaper:
     name: "#REF!Reaper"
@@ -112,6 +126,12 @@ villains:
       Feeling shows only through the tilt of the hood, the sag of the cloak and how many
       scraps fall. The face never changes or animates, the "#REF!" lettering stays
       exact, and the scythe stays in the same hand.
+    joke: "Excel (Not Responding)"
+    clip: >-
+      It slowly and dramatically lifts the scythe and starts to swing, then freezes
+      completely for one second, with every falling scrap hanging still, like a program
+      that has stopped responding. Then it sags and sinks back to where it began. Sound:
+      a low whoosh that cuts off abruptly, then a soft paper rustle.
     status: approved
   the-untouchable:
     name: The Untouchable
@@ -139,6 +159,13 @@ villains:
       puff of dust and a slight swing of the sign. The body stays rigid like stone, the
       eyes stay rectangular, and the sign and chain never change. The cables may wobble
       but stay dusty blue and never glow.
+    joke: "So who owns this table?"
+    clip: >-
+      It stands still, half asleep. The left cable gets a small nudge and wobbles, all
+      three report cards flicker twice, and a puff of dust drops. Only its left eyelid
+      slides up, the pupil looks at the cable, and the eyelid slides back down. The
+      cables stay dusty blue and never glow. Sound: a faint electrical flicker and a
+      little stone grinding.
     status: approved
   captain-manual:
     name: Captain Manual
@@ -165,6 +192,12 @@ villains:
       page sags, then does it again. Feeling shows only through the eyelid, the sag of
       the page and the tilt of the hat. The body stays flat and stiff like paper, and
       the two pages, eyepatch side and lettering never change.
+    joke: "Month-end. Again."
+    clip: >-
+      It stands with hands on hips, then lets out a slow tired sigh: the top of the page
+      sags, the eyelid droops and the paper hat tips forward a little. It straightens up,
+      taps its pencil leg once, and returns to hands on hips. Sound: one soft paper
+      rustle and one pencil tap.
     status: approved
   null-and-void:
     name: Null & Void
@@ -196,6 +229,21 @@ villains:
       and never with an eyebrow. The quotation marks stay upright beside the digits and
       never cover them. In vertical video show one of them at a time, filling the frame,
       because the pair is too small side by side.
+    joke: "Looks like a number to me."
+    clip_reference: docs/brand/villains/void.png  # Void alone: the pair is too small in 9:16
+    clip_subject: >-
+      Void, a number disguised as text, not a person: solid, chunky muted-green digits
+      1, 2, 3 in that order, with one sly eye under a flat heavy lid on the 2, and no
+      mouth or eyebrow. It has short dark legs, and its dark mitten hands hold two giant
+      muted-purple quotation marks upright, one pair on each side of the digits.
+    clip: >-
+      It starts exactly as in the reference picture, holding up both pairs of quotation
+      marks. Its pupil slides left, then right, checking whether anyone is watching. It
+      quickly hides both pairs behind its back, so only the plain digits 1, 2, 3 show,
+      and freezes for one second, acting innocent. Then it slowly slides both pairs back
+      out to where they began. The eyelid stays flat and half closed the whole time: the
+      eye never becomes round or wide, and no eyebrow appears. The quotation marks never
+      cover the front of the digits. Sound: two quick soft swishes, then two soft taps.
     status: approved
   join-juggler:
     name: The Join Juggler
