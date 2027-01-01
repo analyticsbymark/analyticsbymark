@@ -288,9 +288,44 @@ villains:
     status: approved
   disruptive-drifter:
     name: Disruptive Drifter
-    problem: Data reliability and stability. Late, unpredictable feeds and shifting formats.
+    problem: >-
+      Data reliability and stability. The data never arrives in the same format twice: a
+      renamed column or a changed data type breaks the pipeline. The fix is to create
+      datasets with a well-governed structure, so the people who use the table can trust
+      its format every time.
     subject: >-
-      A restless drifter delivering data parcels late and out of order along a
-      meandering path, some parcels changing shape in transit while columns slide,
-      appear and vanish from a waiting stack.
-    status: placeholder
+      A battered delivery parcel, not a person: one large cardboard box in muted green
+      with slight depth, whose left half is square and right half is round, as if it
+      changed shape on the way. It has a short strip of mint tape over the top edge and
+      one soft dent at the lower left. Its two eyes don't match, a square one on the
+      square half and a round one on the round half, each under a flat straight lid, and
+      both look up. It has no mouth, nose or eyebrows. A white label on its front has
+      exactly three lines: "policy_id" and "PolicyID" in muted green, each crossed out
+      with an orange line, then "pol_no" in larger orange letters. It has short dark legs,
+      and its dark mitten hands hold up the two halves of a pale pipe, snapped in the
+      middle above its head, with four small mint squares falling from the gap. The pipe
+      is a broken pipeline, never a weapon. Keep a pale area behind it so its dark arms
+      and legs stay visible.
+    reference: docs/brand/villains/disruptive-drifter.png
+    accent: {hex: "#C97B3A", role: "burnt orange, for the crossing-out lines and the new column name only"}
+    personality: >-
+      Breezy, unreliable and a little sheepish. It means no harm and hopes nobody noticed.
+      Gently funny, never angry, strong or threatening.
+    motion: >-
+      It ambles in late and never quite the same. Signature action: it pushes the two
+      halves of the pipe back together, acts as if nothing happened, and the pipe snaps
+      again. Feeling shows only through the pupils, the flat lids and a small sag of the
+      box. The pipe stays level above its head and is never swung, raised to strike or
+      pointed at anyone. The label stays flat and still, and its lettering and crossing-out
+      never change. The body keeps its square half and round half.
+    joke: "We only renamed one column."
+    clip: >-
+      It starts exactly as in the reference picture. It gently pushes the two halves of the
+      pipe together above its head until the jagged ends meet and the gap closes, and no
+      more squares fall. It holds completely still for one second, and only its pupils slide
+      left, then right, acting innocent. Then the pipe pops apart again at the same break,
+      the box gives a small startled jolt, four mint squares drop out, and both halves
+      return to where they began with its eyes looking up. The pipe stays level the whole
+      time and is never swung. The label and its lettering never move or change. Sound: a
+      soft click, a short silence, then a small snap and a few light taps.
+    status: approved
