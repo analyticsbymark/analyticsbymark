@@ -102,7 +102,9 @@ video:
 villains:
   ref-reaper:
     name: "#REF!Reaper"
-    problem: Performance. Overloaded Excel workbooks, slow recalculation, fragile references.
+    problem: >-
+      Performance. Overloaded Excel workbooks, slow recalculation, fragile references. The
+      fix is to move the data and the heavy calculations out of the workbook.
     subject: >-
       An overloaded spreadsheet workbook in the shape of a hooded reaper, not a person
       or skeleton. A flat pale spreadsheet cell fills the whole hood opening edge to
@@ -135,7 +137,9 @@ villains:
     status: approved
   the-untouchable:
     name: The Untouchable
-    problem: Data ownership and transparency. Legacy tables nobody owns or dares to change.
+    problem: >-
+      Data ownership and transparency. Legacy tables nobody owns or dares to change. The
+      fix is to give every table a named owner and clear documentation.
     subject: >-
       An ancient database table, not a person: one huge, heavy, upright stone-like slab
       in muted green, carved with a three-column grid, with deep cracks, chipped corners,
@@ -169,7 +173,9 @@ villains:
     status: approved
   captain-manual:
     name: Captain Manual
-    problem: Scalability and automation. Manual copy-paste and repetitive human steps.
+    problem: >-
+      Scalability and automation. Manual copy-paste and repetitive human steps. The fix is
+      to automate the steps that are repeated.
     subject: >-
       A living stack of paper, not a person: two identical rectangular pages, a white
       one in front and a blank mint-green one offset behind it like a copy icon. Its
@@ -201,7 +207,9 @@ villains:
     status: approved
   null-and-void:
     name: Null & Void
-    problem: Data quality and consistency. Missing values and wrong data types.
+    problem: >-
+      Data quality and consistency. Values that are missing, or stored as the wrong type,
+      such as a number stored as text. The fix is to check the data before anyone uses it.
     subject: >-
       Two mascots side by side, made from giant lettering, not people. On the left, Null,
       a missing value: hollow letters spelling NULL, a large N on top of a large U with
@@ -290,7 +298,8 @@ villains:
     name: Disruptive Drifter
     problem: >-
       Data reliability and stability. The data never arrives in the same format twice: a
-      renamed column or a changed data type breaks the pipeline. The fix is to create
+      column is renamed, or its data type changes between deliveries, and the pipeline
+      breaks. The fix is to create
       datasets with a well-governed structure, so the people who use the table can trust
       its format every time.
     subject: >-
