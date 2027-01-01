@@ -170,10 +170,33 @@ villains:
     name: Null & Void
     problem: Data quality and consistency. Missing values and wrong data types.
     subject: >-
-      A mischievous duo: Null, a faint half-transparent companion leaving empty gaps
-      in a row of data blocks, and Void, a shape-shifter swapping solid number blocks
-      for mismatched hollow ones so the pieces no longer fit together.
-    status: placeholder
+      Two mascots side by side, made from giant lettering, not people. On the left, Null,
+      a missing value: hollow letters spelling NULL, a large N on top of a large U with
+      two Ls as its legs and feet, plus limp arms and mitten hands, all drawn only as a
+      thick dashed accent-green #2E6650 outline. It is empty inside, so the background
+      shows through, and it has no face. On the right, Void, a number disguised as text:
+      solid, chunky muted-green digits 1, 2, 3 in that order, with one sly, flat-lidded
+      eye on the 2 glancing sideways at Null, and no mouth or eyebrow. It has short dark
+      legs, and its dark mitten hands hold two giant muted-purple quotation marks tight
+      on either side of the digits, so it reads as "123". Keep a pale area behind them so
+      Null's outline stays visible.
+    reference: docs/brand/villains/null-and-void.png
+    accent: {hex: "#7A5EA8", role: "muted purple, for Void's two quotation marks only"}
+    personality: >-
+      A mischievous double act. Null is absent and harmless, and never notices the gaps
+      it leaves. Void is smug and sly, sure its disguise is perfect. Gently funny, never
+      frightening or angry.
+    motion: >-
+      Null barely moves; it blinks off and on, then vanishes and leaves a gap. Void is
+      quick and sneaky. Signature action: Null disappears, Void glances at the empty
+      space, then pulls both quotation marks in tight and freezes, acting innocent. Void
+      always holds both quotation marks and never throws or juggles them. Null stays
+      dashed, empty and faceless, and the digits always read 1, 2, 3 in order.
+      Void's eye keeps its flat heavy lid even when it moves: never round or wide open,
+      and never with an eyebrow. The quotation marks stay upright beside the digits and
+      never cover them. In vertical video show one of them at a time, filling the frame,
+      because the pair is too small side by side.
+    status: approved
   join-juggler:
     name: The Join Juggler
     problem: Data modelling and accessibility. Too many joins to get an almost-right dataset.
