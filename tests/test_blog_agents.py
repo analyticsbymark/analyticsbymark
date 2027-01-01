@@ -212,11 +212,10 @@ def test_guard_rejects_flag_only_and_handles_crlf(tmp_path, monkeypatch):
     assert guard.main([str(tmp_path)]) == 1
 
 
-def test_guard_is_production_only():
+def test_guard_runs_on_every_build():
     workflow = (ROOT / ".github/workflows/build.yml").read_text()
-    step = workflow.split("- name: Reject dummy posts on production", 1)[1].split("- name:", 1)[0]
-    assert "github.ref_name == 'master'" in step
-    assert "github.event_name != 'pull_request'" in step
+    step = workflow.split("- name: Reject dummy posts", 1)[1].split("- name:", 1)[0]
+    assert "if:" not in step  # UAT and pull requests are checked too, not just production
     assert "scripts/check_no_dummy_posts.py" in step
 
 
