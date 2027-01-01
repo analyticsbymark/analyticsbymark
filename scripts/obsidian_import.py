@@ -813,7 +813,9 @@ def run_checks(paths, skip_tests=False):
     def run(name, cmd, timeout=600):
         try:
             proc = subprocess.run(cmd, cwd=ROOT, env=env, text=True, capture_output=True, timeout=timeout)
-            detail = ((proc.stdout + proc.stderr).strip().splitlines() or [""])[-1]
+            lines = (proc.stdout + proc.stderr).strip().splitlines() or [""]
+            failed = [line.strip() for line in lines if line.startswith(("FAILED ", "ERROR "))]
+            detail = "\n    ".join([lines[-1], *failed[:10]]) if proc.returncode else lines[-1]
             results.append((name, proc.returncode == 0, detail))
         except subprocess.TimeoutExpired:
             results.append((name, False, f"timed out after {timeout}s"))
@@ -822,7 +824,7 @@ def run_checks(paths, skip_tests=False):
 
     run("production guard", [sys.executable, "scripts/check_no_dummy_posts.py", str(paths.posts)])
     if not skip_tests:
-        run("pytest", [sys.executable, "-m", "pytest", "-q"])
+        run("pytest", [sys.executable, "-m", "pytest", "-q", "-rfE"])
     with tempfile.TemporaryDirectory() as site:
         run("strict build", [sys.executable, "-m", "mkdocs", "build", "--strict", "-q",
                              "-f", str(paths.config), "-d", site], timeout=300)
