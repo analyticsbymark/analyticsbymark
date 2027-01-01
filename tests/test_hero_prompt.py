@@ -168,8 +168,12 @@ def test_video_brief_refusals(tmp_path):
     root = video_root(tmp_path)
     with pytest.raises(hero.HeroPromptError, match="needs a `villain:`"):
         hero.video_brief(write_post(root), root=root)
-    with pytest.raises(hero.HeroPromptError, match="not ready for video"):
-        hero.video_brief(write_post(root, villain="ref-reaper"), root=root)
+    unfinished = yaml.safe_load(STYLE_FILE.read_text())
+    del unfinished["villains"]["captain-manual"]["motion"]
+    style_file = tmp_path / "style.yml"
+    style_file.write_text(yaml.safe_dump(unfinished))
+    with pytest.raises(hero.HeroPromptError, match="not ready for video, missing motion"):
+        hero.video_brief(write_post(root, villain="captain-manual"), style_file=style_file, root=root)
     drafts = root / "website/drafts"
     drafts.mkdir(parents=True)
     with pytest.raises(hero.HeroPromptError, match="drafts stay private"):

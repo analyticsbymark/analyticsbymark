@@ -90,10 +90,29 @@ villains:
     name: "#REF!Reaper"
     problem: Performance. Overloaded Excel workbooks, slow recalculation, fragile references.
     subject: >-
-      A looming reaper-like presence built from a towering, overloaded spreadsheet,
-      its scythe a snapped chain of cell references, surrounded by cracked grid cells
-      and a stalled loading ring as the workbook buckles under its own weight.
-    status: placeholder
+      An overloaded spreadsheet workbook in the shape of a hooded reaper, not a person
+      or skeleton. A flat pale spreadsheet cell fills the whole hood opening edge to
+      edge in place of a face and reads exactly "#REF!" in huge brick-red capitals: no
+      eyes, mouth, head or dark gap. The cloak is dark green with a thin mint
+      spreadsheet grid and hangs straight, with no belly. Crammed paper sheets burst
+      through its split, stitched seams, and its ragged hem crumbles into small square
+      cells. It floats above its shadow and has no legs. One dark mitten hand holds a
+      long scythe whose blade is a torn, curved strip of spreadsheet cells, with a short
+      snapped chain hanging from the top of the handle. Keep a pale area behind it so
+      the dark cloak stays visible.
+    reference: docs/brand/villains/ref-reaper.png
+    accent: {hex: "#C4513A", role: "brick red, for the #REF! lettering only"}
+    personality: >-
+      Grand and ominous in its own mind, but really slow, overburdened and close to
+      falling apart. Gently funny, never frightening or gory.
+    motion: >-
+      It drifts slowly and heavily, with sheets slipping out of its seams. Signature
+      action: it raises the scythe dramatically, then freezes completely mid-swing, as
+      if the workbook has stopped responding, before sinking back to where it began.
+      Feeling shows only through the tilt of the hood, the sag of the cloak and how many
+      scraps fall. The face never changes or animates, the "#REF!" lettering stays
+      exact, and the scythe stays in the same hand.
+    status: approved
   the-untouchable:
     name: The Untouchable
     problem: Data ownership and transparency. Legacy tables nobody owns or dares to change.
