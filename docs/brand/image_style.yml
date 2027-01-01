@@ -257,9 +257,10 @@ villains:
     name: The Join Juggler
     problem: >-
       Data modelling and accessibility. Tables that weren't designed with the solution in
-      mind, so it takes too many joins to get an almost-right dataset. The fix is to bring
-      in the actuary, as the subject expert, when the table is designed: a good table
-      needs fewer joins.
+      mind, so it takes too many joins to get an almost-right dataset. The fix is not to
+      design tables in a silo: bring in the subject experts, such as underwriters,
+      actuaries or claims specialists, when the table is designed. A good table needs
+      fewer joins.
     subject: >-
       A giant, chunky capital letter J with slight depth, in muted green, not a person.
       The J is its whole body, leaning to the left and balancing on one short dark leg with
@@ -284,7 +285,7 @@ villains:
       pupils and the lean. The J stays rigid like a wooden letter. Every pair keeps its
       own pink and white areas exactly, the circles never merge, split or change size, and
       there are always five pairs. The empty pair never touches or fills in.
-    joke: "Nobody asked the actuary."
+    joke: "Nobody asked the experts."
     clip: >-
       It wobbles on one foot while the four overlapping pairs bob gently up and down in
       their places. The two empty circles at the lower right drop a little further past
