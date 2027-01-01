@@ -117,10 +117,29 @@ villains:
     name: The Untouchable
     problem: Data ownership and transparency. Legacy tables nobody owns or dares to change.
     subject: >-
-      A huge, ancient legacy table sealed in a glass case behind caution tape, with
-      dozens of fragile wires running from it to downstream reports, and no owner in
-      sight to explain how it was built.
-    status: placeholder
+      An ancient database table, not a person: one huge, heavy, upright stone-like slab
+      in muted green, carved with a three-column grid, with deep cracks, chipped corners,
+      a stitched dark-green patch, dust on top and a small cobweb. Its two eyes are each
+      exactly one rectangular grid cell, with a flat heavy eyelid half closed over a dark
+      pupil. It has no mouth, nose or eyebrows. Three dusty-blue cables plug into its
+      sides, each running to a small pale report card with a simple green bar, line or
+      pie chart. A pale sign on a mint-green rope reads exactly "OWNER: ?". Dark tube
+      arms with mitten hands hang limply at its sides, and one of its two short dark legs
+      is chained to a heavy iron ball.
+    reference: docs/brand/villains/the-untouchable.png
+    accent: {hex: "#4F7CAC", role: "dusty blue, for the three cables and their plugs only"}
+    personality: >-
+      Ancient, immovable, tired and oddly dignified, with no memory of who built it. It
+      isn't menacing; everyone else is afraid to touch it. Gently funny, never sad, angry
+      or frightening.
+    motion: >-
+      It almost never moves, and its feet never leave the ground. Signature action: one
+      cable gets a small nudge, all three report cards flicker, and it slowly opens one
+      eye, then lets it close again. Feeling shows only through the two flat eyelids, a
+      puff of dust and a slight swing of the sign. The body stays rigid like stone, the
+      eyes stay rectangular, and the sign and chain never change. The cables may wobble
+      but stay dusty blue and never glow.
+    status: approved
   captain-manual:
     name: Captain Manual
     problem: Scalability and automation. Manual copy-paste and repetitive human steps.
